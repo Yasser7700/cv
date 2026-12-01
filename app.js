@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY_REFLECTIONS = 'academic_portfolio_reflections_v2';
+  const STORAGE_KEY_REFLECTIONS = 'academic_portfolio_reflections_v3';
 
   const COURSE_OUTCOMES = [
     { id: 'CLO1', text: 'التمييز بين المفاهيم والأنواع والخصائص والأدوار الأساسية لتقييم وتقويم التعلم.' },
@@ -11,86 +11,61 @@
   ];
 
   const SECTIONS = {
-    about: {
-      title: 'نبذة عني',
-      subtitle: 'الهوية الأكاديمية كمصممة تعليمية وأهداف التعلم المستمر',
-      icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>`,
-      render: renderAbout
-    },
-    courses: {
-      title: 'مقرراتي',
-      subtitle: 'نواتج تعلم المقرر والمساقات الدراسية (2026 — 2027)',
+    intro: {
+      title: 'المقدمة',
+      subtitle: 'التعريف بملف الإنجاز ومخرجات مقرر تقييم وتقويم التعلم',
       icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H10a2 2 0 0 1 2 2v14.5a1.5 1.5 0 0 0-1.5-1.5H4.5A2.5 2.5 0 0 1 2 15.5v-10Z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H14a2 2 0 0 0-2 2v14.5a1.5 1.5 0 0 1 1.5-1.5h6a2.5 2.5 0 0 0 2.5-2.5v-10Z"/></svg>`,
-      render: renderCourses
+      render: renderIntro
     },
-    projects: {
+    cv: {
+      title: 'السيرة الذاتية',
+      subtitle: 'الهوية الأكاديمية، الكفايات المهنية، وأهداف التعلم المستمر',
+      icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>`,
+      render: renderCV
+    },
+    artifacts: {
       title: 'الأعمال والشواهد',
       subtitle: 'المشاريع والتطبيقات المرتبطة بنواتج تعلم المقرر وتحليلها',
-      icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7.5 12 4l6 3.5-6 3.5-6-3.5Z"/><path d="M4 12.5h16"/><path d="M5.5 16.5h13"/><path d="M7.5 20h9"/></svg>`,
-      render: renderProjects
+      icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4.2l2 2.5H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg>`,
+      render: renderArtifacts
     },
-    skills: {
-      title: 'مهاراتي',
-      subtitle: 'تطور الكفايات المهنية في القياس والتقويم وتصميم التعليم',
-      icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.8 10.65c.65.54 1.15 1.35 1.3 2.35h5c.15-1 .65-1.81 1.3-2.35A6 6 0 0 0 12 3Z"/></svg>`,
-      render: renderSkills
-    },
-    reflections: {
-      title: 'تأملاتي',
-      subtitle: 'التأملات الصفية المنظمة والتأمل الختامي في النمو العلمي والمهني',
+    lectures: {
+      title: 'تأملات المحاضرات',
+      subtitle: 'التأملات الصفية المنظمة أثناء الدرس وبعد التعلّم',
       icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-3"/><path d="M9 4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1H9V4Z"/><path d="M8 10h4"/><path d="M8 14h3"/><path d="m14.5 16.5 4.8-4.8a1.4 1.4 0 0 0-2-2l-4.8 4.8-.5 2.5 2.5-.5Z"/></svg>`,
-      render: renderReflections
+      render: renderLectures
     },
-    certificates: {
-      title: 'شهاداتي',
-      subtitle: 'الاعتمادات المهنية وورش العمل التخصصية',
-      icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="M9.5 13.5 8 21l4-2 4 2-1.5-7.5"/></svg>`,
-      render: renderCertificates
+    finalReflection: {
+      title: 'التأمل الختامي',
+      subtitle: 'النمو العلمي والمهني، وأسئلة المسؤولية المهنية',
+      icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><path d="m15.5 8.5 4-4"/><path d="M17 4.5h2.5V7"/></svg>`,
+      render: renderFinalReflection
     },
-    professional: {
-      title: 'أدلة الممارسة المهنية في التقييم والتقويم',
-      subtitle: 'قسم مستقل يوثق الموضوعية، الاستناد إلى الأدلة، الأمانة، والتغذية الراجعة',
-      icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6.5v5.5c0 5 3.4 9.2 8 10.5 4.6-1.3 8-5.5 8-10.5V6.5L12 3Z"/><path d="m9 12 2 2 4-4"/></svg>`,
-      render: renderProfessionalPractice
+    selfEval: {
+      title: 'التقييم الذاتي',
+      subtitle: 'تقييم أداة القياس المصممة ومقارنتها قبل التعديل وبعده',
+      icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1"/><path d="m9 13 2 2 4-4"/></svg>`,
+      render: renderSelfEval
+    },
+    peerEval: {
+      title: 'تقييم الأقران',
+      subtitle: 'الملاحظات المتبادلة وفق معايير الموضوعية والسرية والأدلة',
+      icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3"/><path d="M7.5 19a4.5 4.5 0 0 1 9 0"/><circle cx="5.5" cy="10" r="2.2"/><path d="M2.5 19a3.5 3.5 0 0 1 4.5-3.3"/><circle cx="18.5" cy="10" r="2.2"/><path d="M21.5 19a3.5 3.5 0 0 0-4.5-3.3"/></svg>`,
+      render: renderPeerEval
+    },
+    feedback: {
+      title: 'التغذية الراجعة',
+      subtitle: 'أمثلة الملاحظات التطويرية وتوظيفها في تحسين أدوات القياس',
+      icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8A2.5 2.5 0 0 1 17.5 16H9l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5v-8Z"/><path d="M8 8h8"/><path d="M8 11.5h5"/></svg>`,
+      render: renderFeedback
     },
     references: {
-      title: 'المصادر والمراجع والتوثيق الأكاديمي',
-      subtitle: 'المراجع العلمية الموثقة وفق أسلوب APA المعتمد',
-      icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h8"/><path d="M8 11h6"/></svg>`,
+      title: 'المراجع',
+      subtitle: 'المصادر والمراجع العلمية الموثقة وفق أسلوب APA المعتمد',
+      icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="4" height="15" rx="1"/><rect x="10" y="3" width="4" height="17" rx="1"/><path d="m16 6 3.5-.8 2.5 13.8-3.5.8L16 6Z"/></svg>`,
       render: renderReferences
     }
   };
-
-  const COURSES_DATA = [
-    {
-      title: 'التقييم والتقويم في تصميم التعليم',
-      semester: 'الفصل الأول',
-      code: 'EDT 502',
-      desc: 'دراسة المفاهيم والأنواع والأدوار الأساسية للتقويم التكويني والختامي والتشخيصي وبناء أدوات قياس صادقة وموثوقة.',
-      tags: ['CLO1', 'CLO2', 'CLO3', 'CLO4']
-    },
-    {
-      title: 'أسس تصميم التعليم ونماذجه',
-      semester: 'الفصل الأول',
-      code: 'EDT 501',
-      desc: 'تطبيق نماذج التصميم التعليمي (ADDIE، ديك وكاري، ميريل) ومواءمة الأهداف التعليمية مع استراتيجيات التقويم.',
-      tags: ['نموذج ADDIE', 'المواءمة البنائية', 'CLO1']
-    },
-    {
-      title: 'تطوير الوسائط المتعددة التعليمية',
-      semester: 'الفصل الثاني',
-      code: 'EDT 504',
-      desc: 'توظيف مبادئ ماير للتعلم بالوسائط المتعددة وإنتاج أنشطة وتقويمات رقمية تفاعلية تقلل العبء المعرفي.',
-      tags: ['نظرية ماير', 'التقويم التفاعلي', 'CLO2']
-    },
-    {
-      title: 'تحليلات التعلم والذكاء الاصطناعي في التعليم',
-      semester: 'الفصل الثاني',
-      code: 'EDT 518',
-      desc: 'تحليل بيانات التعلم وتوظيف التغذية الراجعة الفورية لتحسين أدوات القياس ودعم قرارات التصميم التعليمي.',
-      tags: ['بيانات التعلم', 'التغذية الراجعة', 'CLO3']
-    }
-  ];
 
   const ARTIFACTS_DATA = [
     {
@@ -118,7 +93,7 @@
       evidence: 'يعكس إتقان صياغة الفقرات وربطها بنواتج التعلم، وتطويرها استناداً إلى التغذية الراجعة وبيانات التعلم.'
     },
     {
-      title: 'ملف التقييم الذاتي وتقويم الأقران الموثّق',
+      title: 'ملف المسؤولية المهنية في التقييم والتقويم',
       category: 'المسؤولية المهنية',
       clo: 'CLO4',
       importance: 'تطبيق عملي لضوابط الموضوعية والسرية والاستناد إلى الأدلة أثناء تقييم العمل الذاتي وعمل الزميلة.',
@@ -149,7 +124,7 @@
 
   const STRUCTURED_REFLECTIONS = [
     {
-      lessonTitle: 'الدرس الأول: مدخل إلى التقييم والتقويم وأدوارهما',
+      lessonTitle: 'المحاضرة الأولى: مدخل إلى تقييم وتقويم التعلم وأدوارهما',
       date: 'الوحدة الأولى',
       during: {
         thinkingSkills: 'التحليل والتقويم والتفكير النقدي؛ عبر مقارنة أمثلة لأدوات تقييم تقليدية وأخرى تكوينية.',
@@ -172,27 +147,6 @@
       title: 'أثر التغذية الراجعة في إعادة بناء أداة القياس',
       date: 'نوفمبر 2026',
       body: 'تعلّمت خلال مراجعة تقويم الأقران أن الملاحظة الدقيقة المرتبطة برقم الفقرة وناتج التعلم تحوّل التقييم من حكم عام إلى خطة تحسين عملية واضحة.'
-    }
-  ];
-
-  const CERTIFICATES_DATA = [
-    {
-      title: 'تصميم أدوات التقويم الإلكتروني وبناء سلالم التقدير',
-      issuer: 'مركز التميز في التعليم والتعلم',
-      year: '2026',
-      credential: 'شهادة حضور وتطبيق عملي'
-    },
-    {
-      title: 'تطبيقات الذكاء الاصطناعي في التغذية الراجعة وتحليل التعلم',
-      issuer: 'أكاديمية تكنولوجيا التعليم',
-      year: '2026',
-      credential: '15 ساعة تدريبية'
-    },
-    {
-      title: 'تصميم تجربة المتعلم (LXD) والوصول الرقمي',
-      issuer: 'منصة مهارات المستقبل',
-      year: '2027',
-      credential: 'شهادة إتمام معتمدة'
     }
   ];
 
@@ -281,21 +235,40 @@
     toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
   }
 
-  /* ==================== SECTION RENDERERS ==================== */
+  /* ==================== 9 SECTION RENDERERS ==================== */
 
-  function renderAbout(container) {
+  function renderIntro(container) {
+    container.innerHTML = `
+      <div class="content-card">
+        <h3 class="item-title" style="margin-bottom:0.55rem;">مقدمة ملف الإنجاز الإلكتروني</h3>
+        <p class="item-desc">
+          يمثل هذا الملف الإلكتروني وثيقةً أكاديمية شاملة ومنظّمة تُجسّد تطور معارفي ومهاراتي في <strong>مقرر تقييم وتقويم التعلم</strong>، وتُبرز كفايتي المهنية كمصممة تعليمية قادرة على توظيف أدوات القياس والتقويم لأغراض التعلم بنقدٍ وموضوعية وفاعلية.
+        </p>
+        <div class="quote-box">
+          "من المعرفة إلى الأثر: الانتقال من فهم مفاهيم التقويم نظرياً إلى تصميم أدوات قياس هادفة وتطويرها استناداً إلى الأدلة والتغذية الراجعة."
+        </div>
+      </div>
+
+      <div class="clo-box" style="margin-top:1rem;">
+        <h3 class="item-title">نواتج تعلم المقرر المستهدفة</h3>
+        <ul class="clo-list">
+          ${COURSE_OUTCOMES.map((c, idx) => `
+            <li><span class="clo-num">${idx + 1}</span><span><strong>${c.id}:</strong> ${escapeHtml(c.text)}</span></li>
+          `).join('')}
+        </ul>
+      </div>
+    `;
+  }
+
+  function renderCV(container) {
     container.innerHTML = `
       <div class="content-card">
         <div class="about-profile">
           <div class="avatar-badge" aria-hidden="true">ت</div>
           <div class="profile-meta">
             <h3>مصممة تعليمية وباحثة في تقنيات التعليم</h3>
-            <p>مقرر التقييم والتقويم — تصميم التعليم والتكنولوجيا (2026 – 2027)</p>
+            <p>مقرر تقييم وتقويم التعلم — برنامج الدراسات العليا</p>
           </div>
-        </div>
-
-        <div class="quote-box">
-          "من المعرفة إلى الأثر: يهدف هذا الملف إلى إبراز كفايتي المهنية كمصممة تعليمية قادرة على توظيف أدوات القياس والتقويم لأغراض التعلم بنقدٍ وموضوعية وفاعلية."
         </div>
 
         <div class="stats-row">
@@ -305,7 +278,7 @@
           </div>
           <div class="stat-box">
             <span class="stat-value">4</span>
-            <span class="stat-label">شواهد وأعمال تحليلية</span>
+            <span class="stat-label">أعمال وشواهد تحليلية</span>
           </div>
           <div class="stat-box">
             <span class="stat-value">5</span>
@@ -314,65 +287,41 @@
         </div>
       </div>
 
+      ${SKILLS_GROUPS.map((group) => `
+        <div class="content-card">
+          <h3 class="item-title" style="margin-bottom: 1rem;">${escapeHtml(group.group)}</h3>
+          ${group.items.map((skill) => `
+            <div class="skill-item">
+              <div class="skill-header">
+                <span>${escapeHtml(skill.name)}</span>
+                <span>${skill.level}%</span>
+              </div>
+              <div class="skill-track">
+                <div class="skill-fill" data-level="${skill.level}"></div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `).join('')}
+
       <div class="content-card">
         <h4 class="item-title" style="margin-bottom: 0.5rem;">أهداف التعلم المستمر</h4>
         <ul class="clo-list">
-          <li><span class="clo-num">1</span><span>إتقان توظيف تحليلات التعلم (Learning Analytics) في تحسين صدق وثبات الاختبارات الإلكترونية.</span></li>
-          <li><span class="clo-num">2</span><span>تطوير نماذج تغذية راجعة تكيفية مدعومة بالذكاء الاصطناعي تراعي الفروق الفردية.</span></li>
-          <li><span class="clo-num">3</span><span>نشر ثقافة التقويم القائم على الأدلة والموضوعية في فرق التصميم التعليمي.</span></li>
-        </ul>
-      </div>
-    `;
-  }
-
-  function renderCourses(container) {
-    const cloHtml = `
-      <div class="clo-box">
-        <h3 class="item-title">نواتج تعلم المقرر المستهدفة</h3>
-        <ul class="clo-list">
-          ${COURSE_OUTCOMES.map((c, idx) => `
-            <li><span class="clo-num">${idx + 1}</span><span><strong>${c.id}:</strong> ${escapeHtml(c.text)}</span></li>
-          `).join('')}
+          <li><span class="clo-num">1</span><span>تعميق المهارة في توظيف تحليلات التعلم (Learning Analytics) لتحسين صدق وثبات أدوات القياس.</span></li>
+          <li><span class="clo-num">2</span><span>تصميم نماذج تغذية راجعة تكيفية مدعومة بالذكاء الاصطناعي تراعي الفروق الفردية.</span></li>
+          <li><span class="clo-num">3</span><span>تعزيز ثقافة التقويم القائم على الأدلة والموضوعية في مشاريع التصميم التعليمي.</span></li>
         </ul>
       </div>
     `;
 
-    const semesters = ['الكل', 'الفصل الأول', 'الفصل الثاني'];
-    let selected = 'الكل';
-
-    const wrapper = document.createElement('div');
-    wrapper.innerHTML = cloHtml;
-    const filterBar = createFilterBar(semesters, (val) => {
-      selected = val;
-      draw();
+    requestAnimationFrame(() => {
+      container.querySelectorAll('.skill-fill').forEach((bar) => {
+        bar.style.width = `${bar.getAttribute('data-level')}%`;
+      });
     });
-    const grid = document.createElement('div');
-    grid.className = 'inner-grid';
-
-    wrapper.appendChild(filterBar);
-    wrapper.appendChild(grid);
-    container.appendChild(wrapper);
-
-    function draw() {
-      const items = selected === 'الكل' ? COURSES_DATA : COURSES_DATA.filter((c) => c.semester === selected);
-      grid.innerHTML = items.map((c) => `
-        <article class="item-card">
-          <div class="item-top">
-            <h3 class="item-title">${escapeHtml(c.title)}</h3>
-            <span class="badge">${escapeHtml(c.code)}</span>
-          </div>
-          <p class="item-desc">${escapeHtml(c.desc)}</p>
-          <div class="tags-list">
-            <span class="tag">${escapeHtml(c.semester)}</span>
-            ${c.tags.map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join('')}
-          </div>
-        </article>
-      `).join('');
-    }
-    draw();
   }
 
-  function renderProjects(container) {
+  function renderArtifacts(container) {
     const filters = ['الكل', 'CLO1', 'CLO2', 'CLO3', 'CLO4'];
     let selected = 'الكل';
 
@@ -406,33 +355,8 @@
     draw();
   }
 
-  function renderSkills(container) {
-    container.innerHTML = SKILLS_GROUPS.map((group) => `
-      <div class="content-card">
-        <h3 class="item-title" style="margin-bottom: 1rem;">${escapeHtml(group.group)}</h3>
-        ${group.items.map((skill) => `
-          <div class="skill-item">
-            <div class="skill-header">
-              <span>${escapeHtml(skill.name)}</span>
-              <span>${skill.level}%</span>
-            </div>
-            <div class="skill-track">
-              <div class="skill-fill" data-level="${skill.level}"></div>
-            </div>
-          </div>
-        `).join('')}
-      </div>
-    `).join('');
-
-    requestAnimationFrame(() => {
-      container.querySelectorAll('.skill-fill').forEach((bar) => {
-        bar.style.width = `${bar.getAttribute('data-level')}%`;
-      });
-    });
-  }
-
-  function renderReflections(container) {
-    const tabs = ['التأملات الصفية المنظمة', 'التأمل الختامي والنمو المهني', 'سجل التأملات المضافة'];
+  function renderLectures(container) {
+    const tabs = ['التأملات الصفية المنظمة', 'إضافة تأمل جديد'];
     let activeTab = tabs[0];
 
     const tabBar = createFilterBar(tabs, (val) => {
@@ -488,21 +412,6 @@
             </div>
           </article>
         `).join('');
-      } else if (activeTab === tabs[1]) {
-        contentArea.innerHTML = `
-          <div class="content-card">
-            <h3 class="item-title" style="margin-bottom:0.6rem;">التأمل الختامي: النمو العلمي والمهني</h3>
-            <p class="item-desc" style="margin-bottom:0.75rem;">
-              شكّل هذا المقرر نقطة تحول في ممارستي كمصممة تعليمية؛ إذ انتقلتُ من النظرة التقليدية للتقويم بوصفه إجراءً ختامياً لقياس الحفظ، إلى توظيفه كأداة تصميمية مستمرة تدعم التعلم وتوجّه قرارات التحسين (CLO1, CLO2).
-            </p>
-            <p class="item-desc" style="margin-bottom:0.75rem;">
-              وقد انعكس ذلك عملياً في بناء أداة القياس وتطويرها استناداً إلى بيانات التعلم والتغذية الراجعة المتبادلة (CLO3)، مع الالتزام الصارم بالموضوعية والأمانة والسرية عند تقييم أعمالي وأعمال الأقران (CLO4).
-            </p>
-            <div class="quote-box">
-              <strong>هدفي للتعلم المستمر:</strong> التوسع في تصميم مقاييس التقدير الإلكترونية المتكيفة وتوظيف لوحات بيانات التعلم لتشخيص فجوات الفهم مبكراً.
-            </div>
-          </div>
-        `;
       } else {
         renderCustomReflections(contentArea);
       }
@@ -518,7 +427,7 @@
       <div class="content-card">
         <h3 class="item-title" style="margin-bottom: 0.75rem;">أضف تأملاً جديداً</h3>
         <form class="reflection-form" id="reflectionForm">
-          <input type="text" class="input-field" id="refTitle" placeholder="عنوان التأمل أو الدرس" required />
+          <input type="text" class="input-field" id="refTitle" placeholder="عنوان المحاضرة أو التأمل" required />
           <textarea class="textarea-field" id="refBody" placeholder="اكتب تأملك وربطه بنواتج التعلم..." required></textarea>
           <button type="submit" class="primary-btn">حفظ التأمل</button>
         </form>
@@ -563,135 +472,128 @@
     drawList();
   }
 
-  function renderProfessionalPractice(container) {
-    const subTabs = [
-      '1. التقييم الذاتي',
-      '2. تقويم الأقران',
-      '3. التغذية الراجعة',
-      '4. تطوير الأدوات (قبل/بعد)',
-      '5. التعليق التأملي'
-    ];
-    let current = subTabs[0];
+  function renderFinalReflection(container) {
+    container.innerHTML = `
+      <div class="content-card">
+        <h3 class="item-title" style="margin-bottom:0.6rem;">التأمل الختامي: النمو العلمي والمهني</h3>
+        <p class="item-desc" style="margin-bottom:0.75rem;">
+          شكّل مقرر تقييم وتقويم التعلم نقطة تحول في ممارستي كمصممة تعليمية؛ إذ انتقلتُ من النظرة التقليدية للتقويم بوصفه إجراءً ختامياً لقياس الحفظ، إلى توظيفه كأداة تصميمية مستمرة تدعم التعلم وتوجّه قرارات التحسين (CLO1, CLO2).
+        </p>
+        <p class="item-desc">
+          وقد انعكس ذلك عملياً في بناء أداة القياس وتطويرها استناداً إلى بيانات التعلم والتغذية الراجعة المتبادلة (CLO3)، مع الالتزام الصارم بالموضوعية والأمانة والسرية عند تقييم أعمالي وأعمال الأقران (CLO4).
+        </p>
+      </div>
 
-    const bar = createFilterBar(subTabs, (val) => {
-      current = val;
-      draw();
-    });
-    const box = document.createElement('div');
-    container.appendChild(bar);
-    container.appendChild(box);
+      <div class="content-card">
+        <h3 class="item-title" style="margin-bottom:0.65rem;">السؤال التأملي للمسؤولية المهنية</h3>
+        <div class="quote-box" style="margin-top:0; margin-bottom:0.9rem;">
+          "ما مدى التزامي بالموضوعية والمسؤولية المهنية عند تقييمي لعملي وعمل زميلتي؟ وما الدليل على ذلك؟"
+        </div>
+        <p class="item-desc">
+          التزمتُ بالموضوعية الكاملة عبر استناد جميع أحكامي إلى معايير سلم التقدير المعتمد بعيداً عن المجاملة أو الانطباع الشخصي؛ والدليل على ذلك هو رصد نقاط التحسين في أداتي الشخصية (الفقرتان 3 و6) بنفس الدقة التي قوّمتُ بها عمل زميلتي، مع الإشارة إلى أرقام الفقرات ومسوغات التعديل وحفظ سرية العمل بترميزه.
+        </p>
+      </div>
+    `;
+  }
 
-    function draw() {
-      if (current === subTabs[0]) {
-        box.innerHTML = `
-          <div class="content-card">
-            <div class="item-top">
-              <h3 class="item-title">نموذج التقييم الذاتي لأداة القياس المصممة</h3>
-              <span class="badge">معيار: الموضوعية والاستناد للأدلة</span>
-            </div>
-            <p class="item-desc" style="margin:0.6rem 0;">
-              تقييم موضوعي ذاتي لأداة قياس وحدة "تصميم الأنشطة التفاعلية" استناداً إلى سلم التقدير المعتمد:
+  function renderSelfEval(container) {
+    container.innerHTML = `
+      <div class="content-card">
+        <div class="item-top">
+          <h3 class="item-title">نموذج التقييم الذاتي لأداة القياس المصممة</h3>
+          <span class="badge">معيار: الموضوعية والاستناد للأدلة</span>
+        </div>
+        <p class="item-desc" style="margin:0.6rem 0;">
+          تقييم ذاتي موضوعي لأداة القياس استناداً إلى سلم التقدير المعتمد ومعايير المواءمة مع نواتج التعلم:
+        </p>
+        <div class="qa-block">
+          <div class="qa-q">الفقرات (1، 2، 4، 5): ارتباط مباشر بنواتج التعلم (متحقق)</div>
+          <div class="qa-a">تقيس الفهم والتطبيق الفعلي لمبادئ التصميم التعليمي بوضوح لغوي ومستوى معرفي مناسب.</div>
+        </div>
+        <div class="qa-block">
+          <div class="qa-q">الفقرتان (3، 6): تحتاجان إلى إعادة صياغة (نقطة تحسين ذاتية)</div>
+          <div class="qa-a">لوحظ أن الفقرة (3) تقيس التذكر الحرفي ولا ترتبط بناتج التعلم التحليلي (CLO3)، والفقرة (6) تحتوي على تشتت في طول البدائل.</div>
+        </div>
+      </div>
+
+      <div class="content-card">
+        <div class="item-top">
+          <h3 class="item-title">تطوير الأداة: مقارنة قبل التعديل وبعده</h3>
+          <span class="badge">أثر التقييم الذاتي</span>
+        </div>
+        <div class="compare-grid">
+          <div class="compare-box compare-before">
+            <span class="compare-label">نسخة قبل التعديل (الفقرة 3 و6)</span>
+            <p class="item-desc">
+              <strong>الفقرة (3):</strong> عرّفي التصميم التعليمي؟ (تقيس التذكر فقط).<br/>
+              <strong>الفقرة (6):</strong> بدائل متفاوتة الطول مما يلمّح للإجابة الصحيحة.
             </p>
-            <div class="qa-block">
-              <div class="qa-q">الفقرات (1، 2، 4، 5): ارتباط مباشر بنواتج التعلم (متحقق)</div>
-              <div class="qa-a">تقيس الفهم والتطبيق الفعلي لمبادئ التصميم التعليمي بوضوح لغوي ومستوى معرفي مناسب.</div>
-            </div>
-            <div class="qa-block">
-              <div class="qa-q">الفقرتان (3، 6): تحتاجان إلى إعادة صياغة (نقطة تحسين ذاتية)</div>
-              <div class="qa-a">لوحظ أن الفقرة (3) تقيس التذكر الحرفي ولا ترتبط بناتج التعلم التحليلي (CLO3)، والفقرة (6) تحتوي على تشتت في البدائل.</div>
-            </div>
           </div>
-        `;
-      } else if (current === subTabs[1]) {
-        box.innerHTML = `
-          <div class="content-card">
-            <div class="item-top">
-              <h3 class="item-title">نماذج تقويم الأقران (مع الالتزام بالسرية والأمانة)</h3>
-              <span class="badge">البيانات مُرمّزة حفاظاً على السرية</span>
-            </div>
-            <div class="qa-block">
-              <div class="qa-q">التقويم المُقدَّم للزميلة (نموذج أ — مُرمّز)</div>
-              <div class="qa-a">
-                <strong>نقطة قوة (الفقرة 2 و4):</strong> صياغة دقيقة للسيناريو التعليمي مع مواءمة واضحة مع ناتج التعلم الثاني.<br/>
-                <strong>مقترح تطويري (الفقرة 5):</strong> يُقترح تحويل السؤال من صيغة مغلقة إلى موقف تطبيقي يظهر قدرة المتعلم على التبرير.
-              </div>
-            </div>
-            <div class="qa-block">
-              <div class="qa-q">التقويم المُستلَم من الزميلة (نموذج ب — مُرمّز)</div>
-              <div class="qa-a">
-                تمت الإشادة بتدرج مستويات الأسئلة في القسم الأول، مع ملاحظة مهنية حول ضرورة توحيد طول البدائل في الفقرة (6) لضمان صدق الأداة.
-              </div>
-            </div>
-          </div>
-        `;
-      } else if (current === subTabs[2]) {
-        box.innerHTML = `
-          <div class="content-card">
-            <div class="item-top">
-              <h3 class="item-title">أمثلة مختارة من التغذية الراجعة التطويرية</h3>
-              <span class="badge">مبنية على معايير بدون تجريح</span>
-            </div>
-            <div class="compare-grid">
-              <div class="compare-box compare-before">
-                <span class="compare-label">تقويم غير مهني (مرفوض)</span>
-                <p class="item-desc">"الأداة ضعيفة، والأسئلة غير جيدة وتحتاج لتغيير كامل."</p>
-              </div>
-              <div class="compare-box compare-after">
-                <span class="compare-label">تقويم مهني بنّاء (مُطبَّق)</span>
-                <p class="item-desc">"تحتاج الفقرتان (3، 6) إلى إعادة صياغة لعدم ارتباطهما المباشر بنواتج التعلم المحددة، ويُقترح تعديلهما لقياس الهدف بوضوح أكبر."</p>
-              </div>
-            </div>
-          </div>
-        `;
-      } else if (current === subTabs[3]) {
-        box.innerHTML = `
-          <div class="content-card">
-            <div class="item-top">
-              <h3 class="item-title">تطوير أداة القياس: مقارنة قبل التعديل وبعده</h3>
-              <span class="badge">توظيف نتائج التقييم في التحسين</span>
-            </div>
-            <div class="compare-grid">
-              <div class="compare-box compare-before">
-                <span class="compare-label">نسخة قبل التعديل (الفقرة 3 و6)</span>
-                <p class="item-desc">
-                  <strong>الفقرة (3):</strong> عرّفي التصميم التعليمي؟ (تقيس التذكر فقط).<br/>
-                  <strong>الفقرة (6):</strong> بدائل متفاوتة الطول مما يلمّح للإجابة الصحيحة.
-                </p>
-              </div>
-              <div class="compare-box compare-after">
-                <span class="compare-label">نسخة بعد التعديل</span>
-                <p class="item-desc">
-                  <strong>الفقرة (3):</strong> في ضوء السيناريو المعطى، حددي المرحلة الأنسب في نموذج ADDIE لمعالجة فجوة الأداء مع التبرير.<br/>
-                  <strong>الفقرة (6):</strong> توحيد طول البدائل وصياغتها بصورة متكافئة ومرتبطة بـ CLO3.
-                </p>
-              </div>
-            </div>
-            <div class="qa-block" style="margin-top:0.9rem;">
-              <div class="qa-q">سجل التعديلات المُنفّذة</div>
-              <div class="qa-a">تم الأخذ بملاحظات التقييم الذاتي وتقويم الأقران حول الفقرتين (3، 6)، مما رفع نسبة مواءمة الأداة لنواتج التعلم إلى 100%.</div>
-            </div>
-          </div>
-        `;
-      } else {
-        box.innerHTML = `
-          <div class="content-card">
-            <h3 class="item-title" style="margin-bottom:0.65rem;">السؤال التأملي للمسؤولية المهنية</h3>
-            <div class="quote-box" style="margin-top:0; margin-bottom:0.9rem;">
-              "ما مدى التزامي بالموضوعية والمسؤولية المهنية عند تقييمي لعملي وعمل زميلتي؟ وما الدليل على ذلك؟"
-            </div>
-            <p class="item-desc" style="margin-bottom:0.75rem;">
-              التزمتُ بالموضوعية الكاملة عبر استناد جميع أحكامي إلى معايير سلم التقدير المعتمد بعيداً عن المجاملة أو الانطباع الشخصي؛ والدليل على ذلك هو رصد نقاط التحسين في أداتي الشخصية (الفقرتان 3 و6) بنفس الدقة التي قوّمتُ بها عمل زميلتي، مع الإشارة إلى أرقام الفقرات ومسوغات التعديل وحفظ سرية العمل بترميزه.
+          <div class="compare-box compare-after">
+            <span class="compare-label">نسخة بعد التعديل</span>
+            <p class="item-desc">
+              <strong>الفقرة (3):</strong> في ضوء السيناريو المعطى، حددي المرحلة الأنسب في نموذج ADDIE لمعالجة فجوة الأداء مع التبرير.<br/>
+              <strong>الفقرة (6):</strong> توحيد طول البدائل وصياغتها بصورة متكافئة ومرتبطة بـ CLO3.
             </p>
-            <div class="qa-block">
-              <div class="qa-q">التعليق التأملي الموجز على التطوير</div>
-              <div class="qa-a">أثبتت مقارنة النسختين (قبل/بعد) أن التغذية الراجعة المهنية القائمة على الأدلة تُحسّن جودة أدوات القياس وتجعلها أكثر عدالة وصدقاً في قياس التعلم الفعلي.</div>
-            </div>
           </div>
-        `;
-      }
-    }
+        </div>
+      </div>
+    `;
+  }
 
-    draw();
+  function renderPeerEval(container) {
+    container.innerHTML = `
+      <div class="content-card">
+        <div class="item-top">
+          <h3 class="item-title">نماذج تقويم الأقران الموثّقة</h3>
+          <span class="badge">الأمانة والسرية (بيانات مُرمّزة)</span>
+        </div>
+        <p class="item-desc" style="margin:0.55rem 0;">
+          تم تبادل تقويم الأقران وفق ضوابط السرية والأمانة المهنية، مع إخفاء الأسماء والإشارة إلى مواضع محددة في الأداة:
+        </p>
+        <div class="qa-block">
+          <div class="qa-q">التقويم المُقدَّم للزميلة (نموذج أ — مُرمّز)</div>
+          <div class="qa-a">
+            <strong>نقطة قوة (الفقرة 2 و4):</strong> صياغة دقيقة للسيناريو التعليمي مع مواءمة واضحة مع ناتج التعلم الثاني.<br/>
+            <strong>مقترح تطويري (الفقرة 5):</strong> يُقترح تحويل السؤال من صيغة مغلقة إلى موقف تطبيقي يظهر قدرة المتعلم على التبرير.
+          </div>
+        </div>
+        <div class="qa-block">
+          <div class="qa-q">التقويم المُستلَم من الزميلة (نموذج ب — مُرمّز)</div>
+          <div class="qa-a">
+            تمت الإشادة بتدرج مستويات الأسئلة في القسم الأول، مع ملاحظة مهنية حول ضرورة توحيد طول البدائل في الفقرة (6) لضمان صدق الأداة.
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderFeedback(container) {
+    container.innerHTML = `
+      <div class="content-card">
+        <div class="item-top">
+          <h3 class="item-title">أمثلة مختارة من التغذية الراجعة التطويرية</h3>
+          <span class="badge">مبنية على معايير بدون تجريح</span>
+        </div>
+        <div class="compare-grid">
+          <div class="compare-box compare-before">
+            <span class="compare-label">تقويم غير مهني (مرفوض)</span>
+            <p class="item-desc">"الأداة ضعيفة، والأسئلة غير جيدة وتحتاج لتغيير كامل."</p>
+          </div>
+          <div class="compare-box compare-after">
+            <span class="compare-label">تقويم مهني بنّاء (مُطبَّق)</span>
+            <p class="item-desc">"تحتاج الفقرتان (3، 6) إلى إعادة صياغة لعدم ارتباطهما المباشر بنواتج التعلم المحددة، ويُقترح تعديلهما لقياس الهدف بوضوح أكبر."</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="content-card">
+        <h3 class="item-title" style="margin-bottom:0.55rem;">التعليق التأملي الموجز على توظيف التغذية الراجعة</h3>
+        <p class="item-desc">
+          تم الأخذ بملاحظات التقييم الذاتي وتقويم الأقران حول الفقرتين (3، 6) وتعديلهما وفق جدول المواصفات، مما رفع وضوح الأسئلة ومواءمتها لنواتج التعلم، وأكد أن التغذية الراجعة القائمة على الأدلة تُحسّن جودة أدوات القياس وتجعلها أكثر عدالة وصدقاً.
+        </p>
+      </div>
+    `;
   }
 
   function renderReferences(container) {
@@ -701,22 +603,6 @@
         ${APA_REFERENCES.map((ref) => `<div class="apa-item" dir="auto">${escapeHtml(ref)}</div>`).join('')}
       </div>
     `;
-  }
-
-  function renderCertificates(container) {
-    const grid = document.createElement('div');
-    grid.className = 'inner-grid';
-    grid.innerHTML = CERTIFICATES_DATA.map((cert) => `
-      <article class="item-card cert-card">
-        <span class="cert-issuer">${escapeHtml(cert.issuer)}</span>
-        <h3 class="item-title">${escapeHtml(cert.title)}</h3>
-        <div class="tags-list">
-          <span class="tag">${escapeHtml(cert.year)}</span>
-          <span class="tag">${escapeHtml(cert.credential)}</span>
-        </div>
-      </article>
-    `).join('');
-    container.appendChild(grid);
   }
 
   /* ==================== HELPERS ==================== */

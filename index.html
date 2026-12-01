@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ملف الإنجاز الأكاديمي | تصميم التعليم والتكنولوجيا</title>
-  <meta name="description" content="ملف الإنجاز الأكاديمي - تصميم التعليم والتكنولوجيا | من المعرفة إلى الأثر (2026 - 2027)" />
+  <title>ملف الإنجاز الأكاديمي | مقرر تقييم وتقويم التعلم</title>
+  <meta name="description" content="ملف الإنجاز الأكاديمي - مقرر تقييم وتقويم التعلم | من المعرفة إلى الأثر" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
@@ -12,11 +12,11 @@
 </head>
 <body>
   <div class="page-shell">
-    <!-- Hero Banner (Matches reference design) -->
+    <!-- Hero Banner (Matches exact reference design) -->
     <header class="hero-card" role="banner">
       <div class="hero-inner">
         <h1 class="hero-title">ملف الإنجاز الأكاديمي</h1>
-        <p class="hero-subtitle">تصميم التعليم والتكنولوجيا</p>
+        <p class="hero-subtitle">مقرر تقييم وتقويم التعلم</p>
 
         <div class="gold-divider" aria-hidden="true">
           <span class="divider-line"></span>
@@ -25,65 +25,49 @@
         </div>
 
         <p class="hero-tagline">من المعرفة إلى الأثر</p>
-        <p class="hero-years" dir="ltr">2026 — 2027</p>
       </div>
     </header>
 
-    <!-- Main Navigation Grid (Matches reference design) -->
+    <!-- Main 3x3 Navigation Grid (Matches exact reference design) -->
     <main class="main-content" id="homeView">
       <section aria-labelledby="journeyHeading" class="journey-section">
         <h2 id="journeyHeading" class="section-heading">رحلتي الأكاديمية</h2>
 
         <div class="cards-grid" role="navigation" aria-label="أقسام ملف الإنجاز">
-          <!-- 1. نبذة عني -->
-          <button type="button" class="nav-card" data-section="about" aria-label="نبذة عني">
-            <span class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="8" r="4" />
-                <path d="M5 20a7 7 0 0 1 14 0" />
-              </svg>
-            </span>
-            <span class="card-label">نبذة عني</span>
-          </button>
-
-          <!-- 2. مقرراتي -->
-          <button type="button" class="nav-card" data-section="courses" aria-label="مقرراتي">
+          <!-- 1. المقدمة -->
+          <button type="button" class="nav-card" data-section="intro" aria-label="المقدمة">
             <span class="card-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H10a2 2 0 0 1 2 2v14.5a1.5 1.5 0 0 0-1.5-1.5H4.5A2.5 2.5 0 0 1 2 15.5v-10Z" />
                 <path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H14a2 2 0 0 0-2 2v14.5a1.5 1.5 0 0 1 1.5-1.5h6a2.5 2.5 0 0 0 2.5-2.5v-10Z" />
               </svg>
             </span>
-            <span class="card-label">مقرراتي</span>
+            <span class="card-label">المقدمة</span>
           </button>
 
-          <!-- 3. مشاريعي -->
-          <button type="button" class="nav-card" data-section="projects" aria-label="مشاريعي">
+          <!-- 2. السيرة الذاتية -->
+          <button type="button" class="nav-card" data-section="cv" aria-label="السيرة الذاتية">
             <span class="card-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M6 7.5 12 4l6 3.5-6 3.5-6-3.5Z" />
-                <path d="M4 12.5h16" />
-                <path d="M5.5 16.5h13" />
-                <path d="M7.5 20h9" />
+                <circle cx="12" cy="8" r="4" />
+                <path d="M5 20a7 7 0 0 1 14 0" />
               </svg>
             </span>
-            <span class="card-label">مشاريعي</span>
+            <span class="card-label">السيرة الذاتية</span>
           </button>
 
-          <!-- 4. مهاراتي -->
-          <button type="button" class="nav-card" data-section="skills" aria-label="مهاراتي">
+          <!-- 3. الأعمال والشواهد -->
+          <button type="button" class="nav-card" data-section="artifacts" aria-label="الأعمال والشواهد">
             <span class="card-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M9 18h6" />
-                <path d="M10 21h4" />
-                <path d="M12 3a6 6 0 0 0-3.8 10.65c.65.54 1.15 1.35 1.3 2.35h5c.15-1 .65-1.81 1.3-2.35A6 6 0 0 0 12 3Z" />
+                <path d="M3 7a2 2 0 0 1 2-2h4.2l2 2.5H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" />
               </svg>
             </span>
-            <span class="card-label">مهاراتي</span>
+            <span class="card-label">الأعمال والشواهد</span>
           </button>
 
-          <!-- 5. تأملاتي -->
-          <button type="button" class="nav-card" data-section="reflections" aria-label="تأملاتي">
+          <!-- 4. تأملات المحاضرات -->
+          <button type="button" class="nav-card" data-section="lectures" aria-label="تأملات المحاضرات">
             <span class="card-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M9 4H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-3" />
@@ -93,56 +77,80 @@
                 <path d="m14.5 16.5 4.8-4.8a1.4 1.4 0 0 0-2-2l-4.8 4.8-.5 2.5 2.5-.5Z" />
               </svg>
             </span>
-            <span class="card-label">تأملاتي</span>
+            <span class="card-label">تأملات المحاضرات</span>
           </button>
 
-          <!-- 6. شهاداتي -->
-          <button type="button" class="nav-card" data-section="certificates" aria-label="شهاداتي">
+          <!-- 5. التأمل الختامي -->
+          <button type="button" class="nav-card" data-section="finalReflection" aria-label="التأمل الختامي">
             <span class="card-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="9" r="5" />
-                <path d="M9.5 13.5 8 21l4-2 4 2-1.5-7.5" />
+                <circle cx="12" cy="12" r="8" />
+                <circle cx="12" cy="12" r="4.5" />
+                <circle cx="12" cy="12" r="1.3" fill="currentColor" />
+                <path d="m15.5 8.5 4-4" />
+                <path d="M17 4.5h2.5V7" />
               </svg>
             </span>
-            <span class="card-label">شهاداتي</span>
-          </button>
-        </div>
-
-        <!-- Dedicated Rubric Section: Professional Practice Evidence & References -->
-        <div class="featured-cards-row" role="navigation" aria-label="أقسام التقييم والتوثيق الأكاديمي">
-          <button type="button" class="nav-card nav-card-featured" data-section="professional" aria-label="أدلة الممارسة المهنية في التقييم والتقويم">
-            <span class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 3 4 6.5v5.5c0 5 3.4 9.2 8 10.5 4.6-1.3 8-5.5 8-10.5V6.5L12 3Z" />
-                <path d="m9 12 2 2 4-4" />
-              </svg>
-            </span>
-            <span class="featured-text">
-              <span class="card-label">أدلة الممارسة المهنية في التقييم والتقويم</span>
-              <span class="card-sub">التقييم الذاتي &middot; تقويم الأقران &middot; التغذية الراجعة &middot; تطوير الأدوات (قبل/بعد) &middot; التعليق التأملي</span>
-            </span>
+            <span class="card-label">التأمل الختامي</span>
           </button>
 
-          <button type="button" class="nav-card nav-card-featured" data-section="references" aria-label="المراجع والتوثيق الأكاديمي">
+          <!-- 6. التقييم الذاتي -->
+          <button type="button" class="nav-card" data-section="selfEval" aria-label="التقييم الذاتي">
             <span class="card-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
-                <path d="M8 7h8" />
-                <path d="M8 11h6" />
+                <rect x="5" y="4" width="14" height="17" rx="2" />
+                <path d="M9 4V3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1" />
+                <path d="m9 13 2 2 4-4" />
               </svg>
             </span>
-            <span class="featured-text">
-              <span class="card-label">المصادر والمراجع والتوثيق الأكاديمي</span>
-              <span class="card-sub">قائمة المراجع الموثقة وفق أسلوب APA المعتمد</span>
+            <span class="card-label">التقييم الذاتي</span>
+          </button>
+
+          <!-- 7. تقييم الأقران -->
+          <button type="button" class="nav-card" data-section="peerEval" aria-label="تقييم الأقران">
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="3" />
+                <path d="M7.5 19a4.5 4.5 0 0 1 9 0" />
+                <circle cx="5.5" cy="10" r="2.2" />
+                <path d="M2.5 19a3.5 3.5 0 0 1 4.5-3.3" />
+                <circle cx="18.5" cy="10" r="2.2" />
+                <path d="M21.5 19a3.5 3.5 0 0 0-4.5-3.3" />
+              </svg>
             </span>
+            <span class="card-label">تقييم الأقران</span>
+          </button>
+
+          <!-- 8. التغذية الراجعة -->
+          <button type="button" class="nav-card" data-section="feedback" aria-label="التغذية الراجعة">
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8A2.5 2.5 0 0 1 17.5 16H9l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5v-8Z" />
+                <path d="M8 8h8" />
+                <path d="M8 11.5h5" />
+              </svg>
+            </span>
+            <span class="card-label">التغذية الراجعة</span>
+          </button>
+
+          <!-- 9. المراجع -->
+          <button type="button" class="nav-card" data-section="references" aria-label="المراجع">
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="5" width="4" height="15" rx="1" />
+                <rect x="10" y="3" width="4" height="17" rx="1" />
+                <path d="m16 6 3.5-.8 2.5 13.8-3.5.8L16 6Z" />
+              </svg>
+            </span>
+            <span class="card-label">المراجع</span>
           </button>
         </div>
       </section>
     </main>
 
-    <!-- Footer (Matches reference design) -->
+    <!-- Footer (Matches exact reference design) -->
     <footer class="site-footer">
-      <p>المعرفة &middot; التصميم &middot; الابتكار</p>
+      <p>المعرفة &middot; التأمل &middot; التطوير</p>
     </footer>
   </div>
 
