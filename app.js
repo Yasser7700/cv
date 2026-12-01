@@ -1,9 +1,12 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY_REFLECTIONS = 'shahad_portfolio_reflections_v2';
-  const STORAGE_KEY_SELF_EVAL = 'shahad_portfolio_self_eval_v2';
-  const STORAGE_KEY_PEER_EVAL = 'shahad_portfolio_peer_eval_v2';
+  const STORAGE_KEY_REFLECTIONS = 'shahad_portfolio_reflections_v3';
+  const STORAGE_KEY_SELF_EVAL = 'shahad_portfolio_self_eval_v3';
+  const STORAGE_KEY_PEER_EVAL = 'shahad_portfolio_peer_eval_v3';
+
+  // ضع رابط Google Apps Script Web App هنا لجمع ردود الزميلات سحابياً وعرضها في التغذية الراجعة
+  const CLOUD_SYNC_URL = '';
 
   const STUDENT_INFO = {
     name: 'شهد راشد الحارثي',
@@ -13,19 +16,9 @@
     college: 'كلية التربية والتنمية البشرية',
     department: 'قسم التعليم والتعلم',
     program: 'الماجستير المهني في تصميم التعليم والتكنولوجيا',
-    course: 'تقييم وتقويم التعلم',
-    instructor: 'الدكتورة غزلاء محمد'
+    course: 'تقييم وتقويم التعلم (تقن 813)',
+    instructor: 'الدكتورة غزلاء محمد الحويل'
   };
-
-  const TRAINING_COURSES = [
-    'مبادئ الذكاء الاصطناعي ومفاهيم الحاسبات.',
-    'المهارات الأساسية للحالات الطارئة والإسعافات الأولية.',
-    'تعزيز الكفاءة اللغوية والترجمة.',
-    'التعامل مع المصابين في بيئة ميدانية.',
-    'إدارة الجودة الشاملة الآيزو 9001.'
-  ];
-
-  const LANGUAGES = ['اللغة العربية', 'اللغة الإنجليزية'];
 
   const PERSONAL_GOALS = [
     'تطوير معارفي ومهاراتي في مجال التصميم التعليمي.',
@@ -37,23 +30,46 @@
     'تطوير قدرتي على التعلم الذاتي المستمر.'
   ];
 
+  const TRAINING_COURSES = [
+    'مبادئ الذكاء الاصطناعي ومفاهيم الحاسبات.',
+    'المهارات الأساسية للحالات الطارئة والإسعافات الأولية.',
+    'تعزيز الكفاءة اللغوية والترجمة.',
+    'التعامل مع المصابين في بيئة ميدانية.',
+    'إدارة الجودة الشاملة الآيزو 9001.'
+  ];
+
+  const LANGUAGES = ['اللغة العربية', 'اللغة الإنجليزية'];
+
   const COURSE_OUTCOMES = [
     { id: 'CLO1', text: 'التمييز بين المفاهيم والأنواع والخصائص والأدوار الأساسية لتقييم وتقويم التعلم.' },
-    { id: 'CLO2', text: 'شرح أساليب التقويم المتنوعة وكيفية توظيفها في تقييم ودعم التعلم.' },
+    { id: 'CLO2', text: 'شرح الطرق والنماذج والأساليب والتطبيقات الإلكترونية المختلفة وكيفية توظيفها في تقييم التعلم.' },
     { id: 'CLO3', text: 'تصميم أدوات تقييم هادفة لقياس نتائج التعلم بناءً على التغذية الراجعة وبيانات التعلم.' },
     { id: 'CLO4', text: 'الالتزام بالقواعد والمسؤوليات المهنية في التقييم والتقويم.' }
+  ];
+
+  const LECTURE_FILES = [
+    { num: 1, title: 'مقدمة في تقييم التعلم وتقويمه', file: 'courses/lecture-1.pdf' },
+    { num: 2, title: 'شروط وخصائص التقويم الفعال ومراحله العامة', file: 'courses/lecture-2.pdf' },
+    { num: 3, title: 'الأهداف ومخرجات التعلم كمحور لعملية التقويم', file: 'courses/lecture-3.pdf' },
+    { num: 4, title: 'ملفات الإنجاز الإلكترونية (E-Portfolio)', file: 'courses/lecture-4.pdf' },
+    { num: 5, title: 'تقييم المخرجات المعرفية: الاختبارات التحصيلية', file: 'courses/lecture-5.pdf' },
+    { num: 6, title: 'تصميم أدوات تقويم المجال المهاري والوجداني', file: 'courses/lecture-6.pdf' },
+    { num: 7, title: 'التقويم والاختبارات الإلكترونية والذكاء الاصطناعي', file: 'courses/lecture-7.pdf' },
+    { num: 8, title: 'التغذية الراجعة ومشاركة المتعلمين في تحسين التعلم', file: 'courses/lecture-8.pdf' },
+    { num: 9, title: 'التقويم الموجه بالبيانات وتحسين التعلم', file: 'courses/lecture-9.pdf' },
+    { num: 10, title: 'التقييم واسع النطاق والتقييمات الدولية', file: 'courses/lecture-10.pdf' }
   ];
 
   const SECTIONS = {
     intro: {
       title: 'المقدمة',
-      subtitle: 'التعريف بملف الإنجاز ونواتج تعلم مقرر تقييم وتقويم التعلم',
+      subtitle: 'التعريف بملف الإنجاز، نواتج تعلم المقرر، ومكتبة المحاضرات',
       icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H10a2 2 0 0 1 2 2v14.5a1.5 1.5 0 0 0-1.5-1.5H4.5A2.5 2.5 0 0 1 2 15.5v-10Z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H14a2 2 0 0 0-2 2v14.5a1.5 1.5 0 0 1 1.5-1.5h6a2.5 2.5 0 0 0 2.5-2.5v-10Z"/></svg>`,
       render: renderIntro
     },
     cv: {
       title: 'السيرة الذاتية',
-      subtitle: 'البيانات الأكاديمية، الكفايات، وأهداف التعلم المستمر',
+      subtitle: 'البيانات الأكاديمية، الدورات، اللغات، وأهداف التعلم المستمر',
       icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>`,
       render: renderCV
     },
@@ -65,7 +81,7 @@
     },
     lectures: {
       title: 'تأملات المحاضرات',
-      subtitle: 'التأملات الصفية المنظمة أثناء الدرس وبعد التعلّم',
+      subtitle: 'التأملات الصفية المنظمة لجميع محاضرات المقرر (1 – 10)',
       icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-3"/><path d="M9 4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1H9V4Z"/><path d="M8 10h4"/><path d="M8 14h3"/><path d="m14.5 16.5 4.8-4.8a1.4 1.4 0 0 0-2-2l-4.8 4.8-.5 2.5 2.5-.5Z"/></svg>`,
       render: renderLectures
     },
@@ -83,19 +99,19 @@
     },
     peerEval: {
       title: 'تقييم الأقران',
-      subtitle: 'استبيان تقويم الأقران والملاحظات المتبادلة وفق ضوابط السرية والأدلة',
+      subtitle: 'استبيان تقييم الأقران التفاعلي القابل للمشاركة مع الزميلات',
       icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3"/><path d="M7.5 19a4.5 4.5 0 0 1 9 0"/><circle cx="5.5" cy="10" r="2.2"/><path d="M2.5 19a3.5 3.5 0 0 1 4.5-3.3"/><circle cx="18.5" cy="10" r="2.2"/><path d="M21.5 19a3.5 3.5 0 0 0-4.5-3.3"/></svg>`,
       render: renderPeerEval
     },
     feedback: {
       title: 'التغذية الراجعة',
-      subtitle: 'أمثلة الملاحظات التطويرية وتوظيفها في تحسين أدوات القياس',
+      subtitle: 'نتائج تقييم الأقران، أمثلة التغذية الراجعة البنّاءة، والتعليق التأملي',
       icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8A2.5 2.5 0 0 1 17.5 16H9l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5v-8Z"/><path d="M8 8h8"/><path d="M8 11.5h5"/></svg>`,
       render: renderFeedback
     },
     references: {
       title: 'المراجع',
-      subtitle: 'المصادر والمراجع العلمية الموثقة وفق أسلوب APA المعتمد',
+      subtitle: 'المصادر والمراجع العلمية المعتمدة في المقرر وفق أسلوب APA',
       icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="4" height="15" rx="1"/><rect x="10" y="3" width="4" height="17" rx="1"/><path d="m16 6 3.5-.8 2.5 13.8-3.5.8L16 6Z"/></svg>`,
       render: renderReferences
     }
@@ -153,67 +169,163 @@
 
   const STRUCTURED_REFLECTIONS = [
     {
-      lessonTitle: 'المحاضرة الأولى: المفاهيم والأنواع والأدوار الأساسية لتقييم وتقويم التعلم',
-      date: 'الوحدة الأولى',
+      lessonTitle: 'المحاضرة 1: مقدمة في تقييم التعلم وتقويمه',
+      file: 'courses/lecture-1.pdf',
       during: {
-        thinkingSkills: 'مهارات الفهم والتحليل والمقارنة؛ من خلال التمييز بين مصطلحات القياس والتقييم والتقويم وربط كل منها بدوره في العملية التعليمية.',
-        activitiesImpact: 'ساعدتني المناقشات الصفية وطرح الأمثلة التطبيقية على تصحيح الخلط الشائع بين التقويم التكويني والختامي.',
-        teachingMethods: 'اعتمدت الدكتورة على الحوار التفاعلي وضرب الأمثلة الواقعية من الميدان التربوي، مما سهّل استيعاب المفاهيم المجردة.'
+        thinkingSkills: 'مهارات الفهم والتحليل والمقارنة؛ عند التمييز بين الاختبار والقياس (كمي) والتقييم (كيفي) والتقويم (تشخيص، علاج، وقاية، واتخاذ قرار).',
+        activitiesImpact: 'ساعدتني دراسة حالة الدكتورة أمل في مقرر البحوث التربوية على ربط كل ممارسة صفية بمفهومها الدقيق واكتشاف أخطاء التقويم المحتملة.',
+        teachingMethods: 'الربط بين مدخل النظم في التعليم والتقويم (المدخلات، العمليات، المخرجات، التغذية الراجعة) جعل الصورة الشاملة واضحة ومترسخة.'
       },
       after: {
-        knowledgeGained: 'التمييز الدقيق بين القياس (كمّي) والتقييم (تشخيصي/إصدار حكم) والتقويم (تعديل وتحسين)، وفهم وظائف التقويم التشخيصي والتكويني والختامي.',
-        application: 'مراعاة توظيف التقويم التكويني أثناء تصميم الوحدات التعليمية وعدم الاكتفاء بالاختبارات الختامية.',
-        needMore: 'أحتاج إلى التوسع في قراءة أمثلة عملية لتوظيف التقويم التشخيصي في بيئات التعلم الإلكترونية.',
-        feelings: 'وضوح ورضا معرفي وحماس لبناء أساس علمي متين في المقرر.',
-        advice: 'تدوين الفروق الجوهرية بين المصطلحات في خريطة مفاهيمية ومراجعتها قبل التطبيق العملي.'
+        knowledgeGained: 'التمييز الدقيق بين المفاهيم الأربعة، ومعرفة وظائف تقييم التعلم وتقويمه، وأنواع التقويم (القبلي، البنائي، التشخيصي، الختامي).',
+        application: 'الانتقال في تصميمي التعليمي من التركيز على المنتج النهائي إلى التقويم المستمر كجزء لا يتجزأ من عملية التصميم.',
+        needMore: 'التعمق في أمثلة عملية للحد من أخطاء التحيز الشخصي وأثر الهالة عند تصحيح المهام المفتوحة.',
+        feelings: 'حماس ووضوح معرفي لبداية المقرر.',
+        advice: 'التمييز دائماً بين جمع الدرجات واتخاذ القرارات التطويرية لتحسين التعلم.'
       }
     },
     {
-      lessonTitle: 'المحاضرة الثانية: تصنيف بلوم وجدول المواصفات وبناء الاختبار التحصيلي الإلكتروني',
-      date: 'الوحدة الثانية',
+      lessonTitle: 'المحاضرة 2: شروط وخصائص التقويم الفعال ومراحله العامة',
+      file: 'courses/lecture-2.pdf',
       during: {
-        thinkingSkills: 'التطبيق والتحليل والتقويم؛ عند صياغة أسئلة الاختبار التحصيلي ومواءمتها مع مستويات بلوم وأوزان جدول المواصفات.',
-        activitiesImpact: 'أسهم العمل التطبيقي على جدول المواصفات وتجربة Microsoft Forms في تحويل المعرفة النظرية إلى مهارة عملية ملموسة.',
-        teachingMethods: 'التدرج من الشرح النظري إلى التطبيق العملي والتحكيم والتجريب منحني ثقة في خوض تجربتي الأولى في بناء اختبار إلكتروني.'
+        thinkingSkills: 'التحليل والتقويم والتفكير التأملي؛ عبر مقارنة التقييم من أجل التعلم والتقييم كتعلم وتقييم التعلم، وتطبيق نموذج التصميم العكسي (UbD).',
+        activitiesImpact: 'نشاط "فكر – زاوج – شارك" وتأمل سبب عدم الحصول على الدرجة المستحقة فتحا نقاشاً عميقاً حول الصدق والثبات والموضوعية والعملية.',
+        teachingMethods: 'عرض الشروط الستة للتقويم الناجح (النفعية، القابلية للتنفيذ، الملائمة، الدقة، الاستمرارية، الحداثة) والنموذج الرباعي ونموذج كيركباتريك.'
       },
       after: {
-        knowledgeGained: 'خطوات بناء جدول المواصفات، وصياغة فقرات اختبارية متوازنة تقيس مستويات معرفية متعددة، وإعداد الاختبار التجريبي عبر Microsoft Forms.',
-        application: 'الاعتماد على جدول المواصفات كمرجع أساسي قبل كتابة أي أداة قياس في مشاريع التصميم التعليمي.',
-        needMore: 'أحتاج إلى مزيد من الممارسة في صياغة أسئلة تقيس المستويات العليا (التحليل والتقويم) بصورة موضوعية.',
-        feelings: 'تحدٍّ إيجابي وفخر بإنجاز أول اختبار إلكتروني متكامل وتحكيمه.',
-        advice: 'الاستفادة الفورية من ملاحظات التحكيم والتجريب المبدئي قبل اعتماد أي اختبار.'
+        knowledgeGained: 'إدراك أن التصميم الفعال يبدأ بالتفكير في التقويم أولاً (التصميم العكسي)، ومعرفة مستويات كيركباتريك الأربعة (رد الفعل، التعلم، السلوك، النتائج).',
+        application: 'اعتماد التصميم العكسي عند التخطيط لأي وحدة تدريبية أو تعليمية جديدة.',
+        needMore: 'التطبيق العملي لمستوى "السلوك والنتائج" في نموذج كيركباتريك داخل بيئات التدريب الإلكتروني.',
+        feelings: 'ثقة وإدراك أعمق لمسؤولية المصمم التعليمي في اختيار أداة التقويم المناسبة للغرض.',
+        advice: 'تطبيق سؤال النموذج الرباعي دائماً: هل تم تحقيق نتائجي؟ وكيف أستخدم ما تعلمته؟'
       }
     },
     {
-      lessonTitle: 'المحاضرة الثالثة: أساليب التقويم المتنوعة والتقويم البديل (ملفات الإنجاز)',
-      date: 'الوحدة الثالثة',
+      lessonTitle: 'المحاضرة 3: الأهداف ومخرجات التعلم كمحور لعملية التقويم',
+      file: 'courses/lecture-3.pdf',
       during: {
-        thinkingSkills: 'التفكير النقدي والتأملي والإبداع؛ في كيفية توظيف ملف الإنجاز الإلكتروني وسلالم التقدير لقياس الأداء الحقيقي.',
-        activitiesImpact: 'وضّحت المناقشات كيف يتكامل التقويم البديل مع الاختبارات التقليدية لإعطاء صورة شاملة عن نمو المتعلم.',
-        teachingMethods: 'عرض نماذج حقيقية لمعايير التقييم (Rubrics) ساعدني على فهم كيفية التخطيط لملف إنجاز منظم وهادف.'
+        thinkingSkills: 'التصنيف والتطبيق والتحليل؛ عند تصنيف الأهداف إلى عامة وتربوية وخاصة وسلوكية، وصياغة أفعال سلوكية في المجالات المعرفي والمهاري والوجداني.',
+        activitiesImpact: 'الأنشطة التطبيقية على تصنيف الأهداف الـ 15 وتحديد المجال والمستوى وأسلوب التقويم المناسب رسّخت مهارة المواءمة.',
+        teachingMethods: 'توظيف هرم بلوم المعدل لأندرسون وكراثول، وتصنيف بلوم الرقمي، وهرم سمبسون المهاري، وتصنيف كراثول الوجداني.'
       },
       after: {
-        knowledgeGained: 'مفهوم التقويم البديل، وأسس بناء ملف الإنجاز الإلكتروني، وأهمية ربط كل شاهد بناتج تعلم محدد.',
-        application: 'تصميم ملف الإنجاز الإلكتروني الخاص بي وتوظيفه كأداة للتأمل وتطوير الأداء وليس مجرد أرشيف للأعمال.',
-        needMore: 'تطوير مهارتي في صياغة أوصاف مستويات الأداء داخل سلالم التقدير التحليلية بدقة.',
-        feelings: 'حماس وإحساس بالمسؤولية تجاه توثيق رحلتي التعليمية بعمق وجودة.',
-        advice: 'الربط المستمر بين الشاهد والمفهوم النظري وتوضيح أثره في تعلمي.'
+        knowledgeGained: 'ضوابط صياغة الهدف السلوكي القابل للقياس، وأساليب تقويم كل مجال (الاختبارات والمشاريع للمعرفي، الملاحظة وملف الإنجاز للمهاري، مقاييس الاتجاهات للوجداني).',
+        application: 'استخدام أفعال تصنيف بلوم الرقمي عند بناء أهداف الوحدات الإلكترونية واختباراتها.',
+        needMore: 'مزيد من التدريب على صياغة نواتج تعلم وجدانية قابلة للملاحظة والقياس بدقة.',
+        feelings: 'تمكّن ورضا من القدرة على ربط الهدف مباشرة بأداة التقويم المناسبة.',
+        advice: 'ألا يشمل الهدف السلوكي الواحد أكثر من فعل أو فكرة لضمان دقة قياسه.'
       }
     },
     {
-      lessonTitle: 'المحاضرة الرابعة: المسؤولية المهنية، التقييم الذاتي، وتقويم الأقران',
-      date: 'الوحدة الرابعة',
+      lessonTitle: 'المحاضرة 4: ملفات الإنجاز الإلكترونية (E-Portfolio)',
+      file: 'courses/lecture-4.pdf',
       during: {
-        thinkingSkills: 'التقويم الموضوعي والتفكير التأملي؛ عند التمييز بين النقد الشخصي غير المهني والتغذية الراجعة القائمة على الأدلة.',
-        activitiesImpact: 'درّبتني الأنشطة على إسناد كل ملاحظة إلى رقم الفقرة ومعيار التقييم بعيداً عن المجاملة أو التحيز.',
-        teachingMethods: 'الموازنة بين أمثلة التقويم غير المهني والتقويم المهني البنّاء جعلت معايير الأمانة والسرية واضحة وقابلة للتطبيق.'
+        thinkingSkills: 'التأمل الذاتي والانتقاء النقدي؛ عند دراسة صفتي "الانتقائية والتأمل" (التركيز على النوع لا الكم) ومقارنة ملف الإنجاز الورقي بالإلكتروني.',
+        activitiesImpact: 'المناقشة حول المكونات المشتركة (المعايير، أعمال صاحب الملف، التأملات الفكرية، التقييم) أوضحت لي خارطة بناء هذا الموقع.',
+        teachingMethods: 'عرض مراحل الإعداد الخمس ومعايير التقويم الثمانية وصعوبات البناء وكيفية التغلب عليها.'
       },
       after: {
-        knowledgeGained: 'ضوابط الموضوعية، الاستناد إلى الأدلة، حفظ سرية أعمال الأقران، وتوظيف التغذية الراجعة في تحسين أدوات القياس.',
-        application: 'تطبيق استبيان التقييم الذاتي وتقويم الأقران بمهنية عالية في مراجعة الاختبار التحصيلي وتعديله.',
-        needMore: 'الاستمرار في صقل أسلوب صياغة التغذية الراجعة التطويرية المختصرة والدقيقة.',
-        feelings: 'رضا والتزام أخلاقي ومهني تجاه ممارسات التقييم العادلة.',
-        advice: 'مراجعة أعمالي بنفس المعايير الصارمة والموضوعية التي أطبقها عند تقييم أعمال الزميلات.'
+        knowledgeGained: 'فهم ملف الإنجاز الإلكتروني كمنصة لعرض التطور والتفكير التأملي وليس مجرد أرشيف ملفات، ومعرفة معايير جودته.',
+        application: 'توظيف هذه المعايير مباشرة في بناء ملف الإنجاز الإلكتروني الخاص بي وربطه بـ CLO3 وCLO4.',
+        needMore: 'استكشاف طرق توثيق الشواهد متعددة الوسائط بصورة أكثر تفاعلية.',
+        feelings: 'حماس وإحساس بالملكية الفكرية تجاه توثيق رحلتي الأكاديمية.',
+        advice: 'التركيز على جودة الشاهد ووضوح التفسير والتأمل بدلاً من كثرة الملفات.'
+      }
+    },
+    {
+      lessonTitle: 'المحاضرة 5: أساليب تقييم المخرجات المعرفية (الاختبارات التحصيلية)',
+      file: 'courses/lecture-5.pdf',
+      during: {
+        thinkingSkills: 'التطبيق والتحليل والإبداع؛ عند بناء جدول المواصفات، وحساب الوزن النسبي، وصياغة أسئلة الاستدعاء والإكمال والتعرف.',
+        activitiesImpact: 'التكليف العملي لبناء اختبار إلكتروني وتحكيمه وتجريبه كان نقطة التحول التطبيقية الأهم لي في المقرر.',
+        teachingMethods: 'تفصيل خطوات تصميم الاختبار السبعة وممارسات صياغة الاختيار من متعدد ومفتاح التصحيح والروبرك.'
+      },
+      after: {
+        knowledgeGained: 'إتقان إعداد جدول المواصفات وضمان تمثيل المحتوى، وبناء اختبار إلكتروني متكامل عبر Microsoft Forms وتحكيمه.',
+        application: 'الالتزام بتوحيد طول البدائل وتجنب النفي المربك وتنفيذ اختبار تجريبي قبل اعتماد أي اختبار.',
+        needMore: 'حساب معاملات الصعوبة والتمييز ومعامل كرونباخ ألفا إحصائياً بعد التجريب.',
+        feelings: 'فخر وتحدٍ إيجابي بعد خوض تجربتي الأولى في بناء اختبار إلكتروني متكامل.',
+        advice: 'إعداد نموذج الإجابة ومعايير التصحيح بالتوازي مع كتابة الأسئلة.'
+      }
+    },
+    {
+      lessonTitle: 'المحاضرة 6: تصميم أدوات تقويم المجال المهاري والوجداني',
+      file: 'courses/lecture-6.pdf',
+      during: {
+        thinkingSkills: 'التحليل والتصميم؛ عند التمييز بين قوائم الشطب وسلالم التقدير الكلية والتحليلية، وفهم خطوات إيرازيان السبعة لبناء مقاييس الأداء.',
+        activitiesImpact: 'نموذج التقويم التحليلي لملف الإنجاز الإلكتروني وإرشادات مقياس ليكرت الثمانية ساعدتني في ضبط صياغة استبيانات التقييم.',
+        teachingMethods: 'الربط بين الأدوات التقليدية (الملاحظة، السجلات القصصية) والأدوات المبتكرة في تقرير OECD.'
+      },
+      after: {
+        knowledgeGained: 'الفرق الدقيق بين قوائم الشطب (الوجود/العدم) ومقاييس التقدير (درجة التكرار/الجودة)، وإرشادات صياغة فقرات مقياس ليكرت.',
+        application: 'تصميم سلالم تقدير تحليلية للمهام الأدائية وتطبيق ضوابط ليكرت في بناء الاستبيانات.',
+        needMore: 'التمرس على بناء السجلات القصصية وتطبيق الملاحظة الموضوعية دون تداخل في تفسير السلوك.',
+        feelings: 'توسّع في النظرة لأدوات التقويم لتشمل الأداء العملي والجوانب الوجدانية.',
+        advice: 'تأجيل تفسير السلوك إلى ما بعد جمع البيانات للحفاظ على موضوعية الملاحظة.'
+      }
+    },
+    {
+      lessonTitle: 'المحاضرة 7: التقويم والاختبارات الإلكترونية والذكاء الاصطناعي',
+      file: 'courses/lecture-7.pdf',
+      during: {
+        thinkingSkills: 'التحليل والمقارنة والإبداع؛ عند مقارنة أجيال التقويم الإلكتروني الأربعة (الأساسي، المتكيف، المستمر، الذكي) ومناقشة تحديات النزاهة.',
+        activitiesImpact: 'النشاط حول أمن الأسئلة والغش وحلول المصمم التعليمي أوضح أهمية بنوك الأسئلة والمراقبة الذكية.',
+        teachingMethods: 'عرض معايير جودة بنوك الأسئلة الثمانية وأفضل ممارسات صياغة الأوامر (AI Prompting) لتوليد أسئلة متدرجة وفق بلوم.'
+      },
+      after: {
+        knowledgeGained: 'تصنيف بنوك الأسئلة (المفتوح للتكويني والمغلق للنهائي)، ومعرفة أدوات مثل TcExam وCourseLab وQuizlet، ودور المراجعة البشرية لمخرجات AI.',
+        application: 'توظيف الذكاء الاصطناعي كمساعد في توليد مسودات أسئلة متدرجة مع إخضاعها دائماً للتحكيم البشري وجدول المواصفات.',
+        needMore: 'التجريب العملي لأنظمة الاختبارات التكيفية الكاملة (CAT).',
+        feelings: 'حماس لمواكبة الجيل الرابع من التقويم الذكي مع وعي بضوابط الجودة.',
+        advice: 'لا قيمة للتقنيات المتقدمة دون بنوك أسئلة قوية ومحكمة إحصائياً.'
+      }
+    },
+    {
+      lessonTitle: 'المحاضرة 8: التغذية الراجعة ومشاركة المتعلمين في تحسين التعلم',
+      file: 'courses/lecture-8.pdf',
+      during: {
+        thinkingSkills: 'التفكير النقدي والتأملي؛ عند تحليل نموذج فينك (FIDeLity: متكررة، فورية، مميزة، بمحبة) ومبادئ التغذية الراجعة السبعة.',
+        activitiesImpact: 'مناقشة الموازنة بين التغذية الراجعة الآلية بالذكاء الاصطناعي واللمسة الإنسانية (التكامل الهجين ونقاط التصعيد الذكي).',
+        teachingMethods: 'توضيح مبادئ التقييم الذاتي وتقييم الأقران وقاعدة تجنبهما في التقييمات الختامية للحفاظ على الأمانة والثقة.'
+      },
+      after: {
+        knowledgeGained: 'أن التغذية الراجعة الفعالة تزيح منحنى التحصيل نحو الإتقان (حجم الأثر 0.79 وفق هاتي)، ومعرفة نماذج AI السقالية والتنبؤية.',
+        application: 'تخصيص التغذية الراجعة لتكون محددة وبنّاءة وموجهة نحو سد الفجوة بين الأداء الحالي والمطلوب.',
+        needMore: 'ممارسة تقديم تغذية راجعة متعددة الوسائط (صوتية/نصية) في البيئات الرقمية.',
+        feelings: 'تقدير كبير لدور تقييم الأقران والتقييم الذاتي في تعميق التعلم وتنمية ما وراء المعرفة.',
+        advice: 'تقديم التغذية الراجعة بصيغة بنّاءة تشرح الجيد والمطلوب تحسينه دون تجريح.'
+      }
+    },
+    {
+      lessonTitle: 'المحاضرة 9: التقويم الموجه بالبيانات وتحسين التعلم',
+      file: 'courses/lecture-9.pdf',
+      during: {
+        thinkingSkills: 'التحليل والاستنتاج واتخاذ القرار؛ عند تحليل بيانات اختبار قصير افتراضي (نسب الإجابات من 93% في التذكر إلى 33% في التقييم).',
+        activitiesImpact: 'قصة المعلمة سارة ("لم أغير ما أدرّسه، فقط غيرت كيف أقيّمهم") ونشاط تصنيف الممارسات وفق أبعاد التأثير الخمسة.',
+        teachingMethods: 'توظيف بطاقة الخروج (3–2–1) وربط مهارات التنظيم التأملي الذاتي (التخطيط، المراقبة، ضبط الأداء) بنتائج التقويم.'
+      },
+      after: {
+        knowledgeGained: 'فهم أبعاد تأثير التقويم الجيد الخمسة (المعرفي، التأملي الذاتي، العاطفي والدافعية، الاجتماعي، المهاري) وكيفية تحويل البيانات لقرار صفي.',
+        application: 'قراءة نسب إجابات المتعلمين في Microsoft Forms لتحديد المفاهيم التي تحتاج إعادة تدريس وتصميم تدخل علاجي.',
+        needMore: 'التوسع في أدوات تحليل بيانات التعلم المرئية (Learning Analytics Dashboards).',
+        feelings: 'إيمان بأن التقويم الجيد يبني ولا يهدم، ويرشد ولا يُحبط.',
+        advice: 'الانتقال من سؤال "هل أجبتُ صح؟" إلى "لماذا؟ وكيف أتحسن؟".'
+      }
+    },
+    {
+      lessonTitle: 'المحاضرة 10: التقييم واسع النطاق والتقييمات الدولية',
+      file: 'courses/lecture-10.pdf',
+      during: {
+        thinkingSkills: 'المقارنة والتحليل النقدي؛ عند المقارنة بين الاختبار الصفي والاختبار الوطني/الدولي، ودراسة PISA وTIMSS وPIRLS وICILS.',
+        activitiesImpact: 'دراسة حالة نتائج PIRLS وتحديد المشكلات واقتراح قرارات للمناهج وإعداد المعلمين والتمويل والمساءلة.',
+        teachingMethods: 'مناقشة توصيات بوبام، وحوكمة النزاهة التقنية (IRT, CAT, Stylometry)، والموازنة بين الأمن الصارم وخصوصية المتعلمين.'
+      },
+      after: {
+        knowledgeGained: 'الفرق بين أغراض التقييمات الدولية وتأثيرها الستة على السياسات التعليمية وإصلاح المناهج نحو الكفاءات ومهارات القرن 21.',
+        application: 'مواءمة التصاميم التعليمية والاختبارات الصفية مع مهارات التفكير العليا التي تقيسها الاختبارات الدولية والوطنية.',
+        needMore: 'دراسة تقارير الأداء الوطنية في اختبارات PISA وTIMSS لتحليل فجوات المهارات الرقمية والقرائية.',
+        feelings: 'اتساع الأفق التربوي من مستوى الصف الدراسي إلى مستوى السياسات التعليمية العالمية.',
+        advice: 'الدمج بين جودة القياس السيكومتري وحوكمة النزاهة والعدالة التعليمية.'
       }
     }
   ];
@@ -243,12 +355,19 @@
   ];
 
   const APA_REFERENCES = [
-    'زيتون، حسن حسين. (2007). أصول التقويم والقياس التربوي: المفهوم والتطبيقات. الدار الصولتية للتربية.',
-    'علام، صلاح الدين محمود. (2016). القياس والتقويم التربوي في العملية التدريسية (ط. 6). دار المسيرة للنشر والتوزيع.',
-    'ملحم، سامي محمد. (2015). القياس والتقويم في التربية وعلم النفس (ط. 7). دار المسيرة للنشر والتوزيع.',
+    'أبو علام، رجاء محمود. (2024). تقويم التعلم. دار المسيرة للنشر والتوزيع.',
+    'بروكهارت، سوزان. (2015). استراتيجيات التقويم التكويني لكل صف دراسي: أدوات عمل (ترجمة عبدالله الكيلاني). مكتب التربية العربي لدول الخليج.',
+    'خليل، حنان. (2017). التقويم الإلكتروني (ط. 1). دار المسيرة للنشر والتوزيع.',
+    'الدوسري، راشد حماد. (2022). القياس والتقويم التربوي الحديث: مبادئ وتطبيقات وقضايا معاصرة (ط. 2). دار الفكر للنشر والتوزيع.',
+    'زيتون، حسن حسين. (1428هـ). أصول التقويم والقياس التربوي: المفهومات والتطبيقات. الدار الصولتية للتربية.',
+    'علام، صلاح الدين محمود. (2004). التقويم التربوي البديل: النظرية والمنهجية وتطبيقاته الميدانية. دار الفكر العربي.',
     'Anderson, L. W., & Krathwohl, D. R. (Eds.). (2001). A taxonomy for learning, teaching, and assessing: A revision of Bloom\'s taxonomy of educational objectives. Longman.',
+    'Biggs, J., & Tang, C. (2007). Teaching for quality learning at university (3rd ed.). Open University Press.',
     'Black, P., & Wiliam, D. (2009). Developing the theory of formative assessment. Educational Assessment, Evaluation and Accountability, 21(1), 5–31. https://doi.org/10.1007/s11092-008-9068-5',
-    'Brookhart, S. M. (2013). How to create and use rubrics for formative assessment and grading. ASCD.'
+    'Kirkpatrick, J. D., & Kirkpatrick, W. K. (2016). Kirkpatrick\'s four levels of training evaluation. Association for Talent Development.',
+    'Nicol, D. J., & Macfarlane-Dick, D. (2006). Formative assessment and self-regulated learning: A model and seven principles of good feedback practice. Studies in Higher Education, 31(2), 199–218.',
+    'Organisation for Economic Co-operation and Development (OECD). (2024). Innovative tools for the direct assessment of social and emotional skills (OECD Education Working Papers No. 311). OECD Publishing. https://doi.org/10.1787/eed9bb04-en',
+    'Wiggins, G., & McTighe, J. (2005). Understanding by design (2nd ed.). ASCD.'
   ];
 
   // DOM Elements
@@ -278,6 +397,13 @@
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !modal.hidden) closeModal();
   });
+
+  // Support direct link to any section, e.g. ?section=peerEval
+  const params = new URLSearchParams(window.location.search);
+  const initialSection = params.get('section');
+  if (initialSection && SECTIONS[initialSection]) {
+    openSection(initialSection);
+  }
 
   function openSection(key) {
     const section = SECTIONS[key];
@@ -350,6 +476,21 @@
           `).join('')}
         </ul>
       </div>
+
+      <div class="content-card">
+        <h3 class="item-title" style="margin-bottom:0.65rem;">بوابة محاضرات المقرر (PDF)</h3>
+        <div class="inner-grid">
+          ${LECTURE_FILES.map((lec) => `
+            <a href="${escapeHtml(lec.file)}" target="_blank" rel="noopener" class="item-card" style="text-decoration:none; color:inherit;">
+              <div class="item-top">
+                <span class="item-title" style="font-size:0.95rem;">${escapeHtml(lec.title)}</span>
+                <span class="badge">محاضرة ${lec.num}</span>
+              </div>
+              <span class="item-desc" style="font-size:0.82rem; color:var(--gold); font-weight:700;">فتح ملف PDF &larr;</span>
+            </a>
+          `).join('')}
+        </div>
+      </div>
     `;
   }
 
@@ -369,8 +510,8 @@
 
         <div class="stats-row">
           <div class="stat-box">
-            <span class="stat-value">4</span>
-            <span class="stat-label">نواتج تعلم محققة</span>
+            <span class="stat-value">10</span>
+            <span class="stat-label">محاضرات موثقة بالتأملات</span>
           </div>
           <div class="stat-box">
             <span class="stat-value">3</span>
@@ -474,7 +615,7 @@
   }
 
   function renderLectures(container) {
-    const tabs = ['التأملات الصفية المنظمة', 'إضافة تأمل جديد'];
+    const tabs = ['تأملات المحاضرات (1 – 10)', 'إضافة تأمل جديد'];
     let activeTab = tabs[0];
 
     const tabBar = createFilterBar(tabs, (val) => {
@@ -487,11 +628,11 @@
 
     function drawTab() {
       if (activeTab === tabs[0]) {
-        contentArea.innerHTML = STRUCTURED_REFLECTIONS.map((r) => `
+        contentArea.innerHTML = STRUCTURED_REFLECTIONS.map((r, idx) => `
           <article class="content-card">
             <div class="item-top">
               <h3 class="item-title">${escapeHtml(r.lessonTitle)}</h3>
-              <span class="badge">${escapeHtml(r.date)}</span>
+              <a href="${escapeHtml(r.file)}" target="_blank" rel="noopener" class="badge" style="text-decoration:none;">ملف المحاضرة ${idx + 1} (PDF)</a>
             </div>
             <h4 class="item-title" style="font-size:0.95rem; margin-top:0.75rem;">أثناء الدرس</h4>
             <div class="qa-block">
@@ -608,13 +749,13 @@
       <div class="content-card">
         <h3 class="item-title" style="margin-bottom:0.6rem;">التأمل الختامي: النمو العلمي والمهني</h3>
         <p class="item-desc" style="margin-bottom:0.75rem;">
-          مثّل مقرر <strong>${escapeHtml(STUDENT_INFO.course)}</strong> نقلة نوعية في مسيرتي العلمية ضمن برنامج <strong>${escapeHtml(STUDENT_INFO.program)}</strong>؛ فقد انتقلتُ من الفهم النظري العام للتقويم إلى الممارسة التطبيقية الدقيقة عبر تصميم أول اختبار تحصيلي إلكتروني باستخدام <strong>Microsoft Forms</strong> وبناء جدول المواصفات وتحكيمه وتنفيذ الاختبار التجريبي (CLO3).
+          مثّل مقرر <strong>${escapeHtml(STUDENT_INFO.course)}</strong> رحلة تحول معرفي ومهني عميقة في مساري ببرنامج <strong>${escapeHtml(STUDENT_INFO.program)}</strong>؛ إذ انتقلتُ من الفهم النظري للتقييم والتقويم (المحاضرات 1–3) إلى التصميم التطبيقي لأول اختبار تحصيلي إلكتروني عبر <strong>Microsoft Forms</strong> وفق جدول المواصفات وتصنيف بلوم، ثم تحكيمه وتنفيذ الاختبار التجريبي (المحاضرة 5 – CLO3).
         </p>
         <p class="item-desc" style="margin-bottom:0.75rem;">
-          كما أسهمت الاختبارات الدورية والقصيرة (14/20 في الدوري و5/5 في القصير) في تشخيص مستواي المعرفي وتوجيه استراتيجياتي نحو المفاهيم التي تحتاج إلى تعمق أكبر (CLO1, CLO2)، بينما عزز إعداد هذا الملف الإلكتروني قدرتي على التقييم الذاتي وتبادل التغذية الراجعة بمهنية عالية (CLO4).
+          كما وسّعت المحاضرات (6–10) رؤيتي لتشمل تقويم الأداء والمجال الوجداني، وأجيال التقويم الذكي بالذكاء الاصطناعي، والتقويم الموجه بالبيانات، والتقييمات الدولية. وقد أسهمت الاختبارات الدورية والقصيرة (14/20 و5/5) وبناء ملف الإنجاز الإلكتروني في ترسيخ التنظيم التأملي الذاتي وتوظيف التغذية الراجعة لتطوير أدائي (CLO1, CLO2, CLO4).
         </p>
         <div class="quote-box">
-          <strong>رؤيتي المستقبلية للتعلم المستمر:</strong> مواصلة توظيف أدوات التقويم الرقمية وتطوير مهاراتي في تحليل بيانات الاختبارات الإلكترونية لرفع جودة التصميم التعليمي.
+          <strong>رؤيتي المستقبلية للتعلم المستمر:</strong> الاستمرار في توظيف التقويم البنائي الموجه بالبيانات وبناء أدوات قياس إلكترونية صادقة وعادلة في مشاريع التصميم التعليمي.
         </div>
       </div>
 
@@ -624,7 +765,7 @@
           "ما مدى التزامي بالموضوعية والمسؤولية المهنية عند تقييمي لعملي وعمل زميلتي؟ وما الدليل على ذلك؟"
         </div>
         <p class="item-desc">
-          التزمتُ بالموضوعية والمسؤولية المهنية الكاملة عند تقييم أداتي القياسية وعمل زميلتي؛ إذ استندتُ في جميع أحكامي إلى معايير جدول المواصفات وتصنيف بلوم بعيداً عن المجاملة أو الانطباع الشخصي. والدليل على ذلك رصدي لمواطن التحسين في اختباري الإلكتروني (تعديل صياغة الفقرتين 3 و6 بعد الاختبار التجريبي)، وتقديمي لملاحظات محددة بأرقام الفقرات لزميلتي مع الالتزام التام بسرية عملها وترميز بياناتها.
+          التزمتُ بالموضوعية والمسؤولية المهنية الكاملة عند تقييم أداتي القياسية وعمل زميلتي؛ إذ استندتُ في جميع أحكامي إلى معايير جدول المواصفات وتصنيف بلوم وإرشادات صياغة الفقرات بعيداً عن المجاملة أو الانطباع الشخصي. والدليل على ذلك رصدي لمواطن التحسين في اختباري الإلكتروني (تعديل صياغة الفقرتين 3 و6 بعد الاختبار التجريبي)، وتقديمي لملاحظات محددة بأرقام الفقرات لزميلتي مع الالتزام التام بسرية عملها وترميز بياناتها.
         </p>
       </div>
     `;
@@ -723,30 +864,31 @@
     });
   }
 
-  function renderPeerEval(container) {
-    const savedList = loadStorage(STORAGE_KEY_PEER_EVAL, [
-      {
-        code: 'نموذج (أ) — مُقدَّم للزميلة (مُرمّز للسرية)',
-        score: '8 / 8',
-        strength: 'الفقرتان (2، 4): صياغة واضحة ومواءمة دقيقة مع ناتج التعلم ومستوى الفهم في تصنيف بلوم.',
-        improve: 'الفقرة (5): يُقترح تحويل السؤال من صيغة مغلقة إلى موقف تطبيقي يبرز قدرة المتعلم على التبرير.'
-      },
-      {
-        code: 'نموذج (ب) — مُستلَم من الزميلة (مُرمّز للسرية)',
-        score: '7 / 8',
-        strength: 'تنوع مستويات الأسئلة في Microsoft Forms ووضوح تعليمات الاختبار وتوزيع الدرجات.',
-        improve: 'الفقرة (6): يُنصح بتوحيد طول البدائل في الاختيار من متعدد لرفع صدق الفقرة.'
-      }
-    ]);
+  async function renderPeerEval(container) {
+    const shareUrl = `${window.location.origin}${window.location.pathname}?section=peerEval`;
 
     container.innerHTML = `
+      <div class="content-card">
+        <div class="item-top">
+          <h3 class="item-title">مشاركة استبيان تقييم الأقران مع الزميلات</h3>
+          <span class="badge">${CLOUD_SYNC_URL ? 'متصل بالسحابة' : 'حفظ محلي'}</span>
+        </div>
+        <p class="item-desc" style="margin:0.45rem 0 0.75rem;">
+          انسخي الرابط التالي وأرسليه للزميلات لتعبئة الاستبيان، وتظهر النتائج مباشرة في قسم <strong>التغذية الراجعة</strong>.
+        </p>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+          <input type="text" class="input-field" id="sharePeerLink" value="${escapeHtml(shareUrl)}" readonly style="flex:1; min-width:220px;" dir="ltr" />
+          <button type="button" class="primary-btn" id="copyPeerLinkBtn">نسخ الرابط</button>
+        </div>
+      </div>
+
       <div class="content-card">
         <div class="item-top">
           <h3 class="item-title">استبيان تقويم الأقران (الموضوعية والأمانة والسرية)</h3>
           <span class="badge">نموذج تفاعلي</span>
         </div>
         <form id="peerEvalForm" style="margin-top:0.75rem;">
-          <input type="text" class="input-field" id="peerCode" placeholder="رمز العمل المُقيَّم (بدون أسماء حفاظاً على السرية، مثال: نموذج ج)" required style="margin-bottom:0.75rem;" />
+          <input type="text" class="input-field" id="peerCode" placeholder="رمز المُقيِّمة أو العمل (بدون أسماء حفاظاً على السرية، مثال: زميلة 1)" required style="margin-bottom:0.75rem;" />
           ${PEER_EVAL_CRITERIA.map((c) => `
             <div class="survey-row">
               <div class="survey-criterion">${escapeHtml(c.label)}</div>
@@ -768,12 +910,24 @@
           <textarea class="textarea-field" id="peerImprove" placeholder="مقترح تطويري بنّاء ومحدد برقم الفقرة..." required></textarea>
           <div class="score-summary">
             <span id="peerScoreText">درجة تقويم الأقران: 8 من 8</span>
-            <button type="submit" class="primary-btn">إضافة تقويم الأقران</button>
+            <button type="submit" class="primary-btn">إرسال التقييم</button>
           </div>
         </form>
       </div>
       <div id="peerList"></div>
     `;
+
+    container.querySelector('#copyPeerLinkBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        showToast('تم نسخ رابط استبيان تقييم الأقران');
+      } catch {
+        const input = container.querySelector('#sharePeerLink');
+        input.select();
+        document.execCommand('copy');
+        showToast('تم نسخ الرابط');
+      }
+    });
 
     const form = container.querySelector('#peerEvalForm');
     const listEl = container.querySelector('#peerList');
@@ -790,6 +944,10 @@
     }
 
     function drawPeerList(items) {
+      if (!items.length) {
+        listEl.innerHTML = `<div class="content-card" style="margin-top:1rem;"><p class="item-desc">لا توجد تقييمات أقران مضافة بعد. عبّئي الاستبيان أعلاه لإضافة التقييم.</p></div>`;
+        return;
+      }
       listEl.innerHTML = items.map((item, idx) => `
         <article class="content-card" style="margin-top:1rem;">
           <div class="item-top">
@@ -813,7 +971,7 @@
       listEl.querySelectorAll('[data-del-peer]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const idx = Number(btn.getAttribute('data-del-peer'));
-          const current = loadStorage(STORAGE_KEY_PEER_EVAL, savedList);
+          const current = loadStorage(STORAGE_KEY_PEER_EVAL, []);
           const updated = current.filter((_, i) => i !== idx);
           saveStorage(STORAGE_KEY_PEER_EVAL, updated);
           drawPeerList(updated);
@@ -822,9 +980,11 @@
       });
     }
 
-    drawPeerList(savedList);
+    const items = await fetchPeerEvaluations();
+    drawPeerList(items);
+
     form.addEventListener('change', calcScore);
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const code = container.querySelector('#peerCode').value.trim();
       const strength = container.querySelector('#peerStrength').value.trim();
@@ -832,20 +992,50 @@
       if (!code || !strength || !improve) return;
 
       const total = calcScore();
-      const updated = [
-        { code, score: `${total} / ${PEER_EVAL_CRITERIA.length * 2}`, strength, improve },
-        ...loadStorage(STORAGE_KEY_PEER_EVAL, savedList)
-      ];
+      const newEntry = {
+        code,
+        score: `${total} / ${PEER_EVAL_CRITERIA.length * 2}`,
+        strength,
+        improve,
+        createdAt: new Date().toISOString()
+      };
+
+      const updated = [newEntry, ...loadStorage(STORAGE_KEY_PEER_EVAL, [])];
       saveStorage(STORAGE_KEY_PEER_EVAL, updated);
+      await pushPeerEvaluationToCloud(newEntry);
+
       form.reset();
       calcScore();
       drawPeerList(updated);
-      showToast('تم حفظ نموذج تقويم الأقران بنجاح');
+      showToast('تم إرسال التقييم وظهوره في التغذية الراجعة');
     });
   }
 
-  function renderFeedback(container) {
+  async function renderFeedback(container) {
+    const peerResults = await fetchPeerEvaluations();
+
+    const peerHtml = peerResults.length
+      ? peerResults.map((item) => `
+          <div class="qa-block">
+            <div class="item-top">
+              <div class="qa-q">${escapeHtml(item.code)}</div>
+              <span class="badge">${escapeHtml(item.score)}</span>
+            </div>
+            <div class="qa-a"><strong>نقطة القوة:</strong> ${escapeHtml(item.strength)}</div>
+            <div class="qa-a" style="margin-top:0.25rem;"><strong>التحسين المقترح:</strong> ${escapeHtml(item.improve)}</div>
+          </div>
+        `).join('')
+      : `<p class="item-desc">ستظهر هنا تلقائياً نتائج استبيان تقييم الأقران فور إرسالها من قِبل الزميلات.</p>`;
+
     container.innerHTML = `
+      <div class="content-card">
+        <div class="item-top">
+          <h3 class="item-title">نتائج تقييم الأقران المستلمة</h3>
+          <span class="badge">تحديث تلقائي</span>
+        </div>
+        <div style="margin-top:0.6rem;">${peerHtml}</div>
+      </div>
+
       <div class="content-card">
         <div class="item-top">
           <h3 class="item-title">أمثلة مختارة من التغذية الراجعة التطويرية</h3>
@@ -875,13 +1065,44 @@
   function renderReferences(container) {
     container.innerHTML = `
       <div class="content-card">
-        <h3 class="item-title" style="margin-bottom:0.75rem;">المصادر والمراجع (وفق أسلوب APA)</h3>
+        <h3 class="item-title" style="margin-bottom:0.75rem;">المصادر والمراجع المعتمدة (وفق أسلوب APA)</h3>
         ${APA_REFERENCES.map((ref) => `<div class="apa-item" dir="auto">${escapeHtml(ref)}</div>`).join('')}
       </div>
     `;
   }
 
-  /* ==================== HELPERS ==================== */
+  /* ==================== CLOUD & STORAGE HELPERS ==================== */
+
+  async function fetchPeerEvaluations() {
+    const localItems = loadStorage(STORAGE_KEY_PEER_EVAL, []);
+    if (!CLOUD_SYNC_URL) return localItems;
+    try {
+      const res = await fetch(CLOUD_SYNC_URL, { method: 'GET' });
+      if (!res.ok) return localItems;
+      const cloudItems = await res.json();
+      if (Array.isArray(cloudItems)) {
+        saveStorage(STORAGE_KEY_PEER_EVAL, cloudItems);
+        return cloudItems;
+      }
+      return localItems;
+    } catch {
+      return localItems;
+    }
+  }
+
+  async function pushPeerEvaluationToCloud(entry) {
+    if (!CLOUD_SYNC_URL) return;
+    try {
+      await fetch(CLOUD_SYNC_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(entry)
+      });
+    } catch {
+      // Fallback safely to local storage
+    }
+  }
 
   function createFilterBar(options, onSelect) {
     const bar = document.createElement('div');
