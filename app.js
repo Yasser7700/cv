@@ -8,6 +8,7 @@
   const STUDENT_INFO = {
     name: 'شهد راشد الحارثي',
     initial: 'ش',
+    bachelor: 'بكالوريوس في اللغات والترجمة',
     university: 'جامعة الأميرة نورة بنت عبدالرحمن',
     college: 'كلية التربية والتنمية البشرية',
     department: 'قسم التعليم والتعلم',
@@ -15,6 +16,16 @@
     course: 'تقييم وتقويم التعلم',
     instructor: 'الدكتورة غزلاء محمد'
   };
+
+  const TRAINING_COURSES = [
+    'مبادئ الذكاء الاصطناعي ومفاهيم الحاسبات.',
+    'المهارات الأساسية للحالات الطارئة والإسعافات الأولية.',
+    'تعزيز الكفاءة اللغوية والترجمة.',
+    'التعامل مع المصابين في بيئة ميدانية.',
+    'إدارة الجودة الشاملة الآيزو 9001.'
+  ];
+
+  const LANGUAGES = ['اللغة العربية', 'اللغة الإنجليزية'];
 
   const PERSONAL_GOALS = [
     'تطوير معارفي ومهاراتي في مجال التصميم التعليمي.',
@@ -350,6 +361,7 @@
           <div class="profile-meta">
             <h3>${escapeHtml(STUDENT_INFO.name)}</h3>
             <p>${escapeHtml(STUDENT_INFO.program)}</p>
+            <p>${escapeHtml(STUDENT_INFO.bachelor)}</p>
             <p>${escapeHtml(STUDENT_INFO.university)} — ${escapeHtml(STUDENT_INFO.college)} (${escapeHtml(STUDENT_INFO.department)})</p>
             <p style="margin-top:0.2rem; color:var(--navy); font-weight:600;">المقرر: ${escapeHtml(STUDENT_INFO.course)} | أستاذة المقرر: ${escapeHtml(STUDENT_INFO.instructor)}</p>
           </div>
@@ -378,6 +390,22 @@
             <li><span class="clo-num">${i + 1}</span><span>${escapeHtml(g)}</span></li>
           `).join('')}
         </ul>
+      </div>
+
+      <div class="content-card">
+        <h4 class="item-title" style="margin-bottom: 0.65rem;">الدورات التدريبية</h4>
+        <ul class="clo-list">
+          ${TRAINING_COURSES.map((course, i) => `
+            <li><span class="clo-num">${i + 1}</span><span>${escapeHtml(course)}</span></li>
+          `).join('')}
+        </ul>
+      </div>
+
+      <div class="content-card">
+        <h4 class="item-title" style="margin-bottom: 0.65rem;">اللغات</h4>
+        <div class="tags-list">
+          ${LANGUAGES.map((lang) => `<span class="tag">${escapeHtml(lang)}</span>`).join('')}
+        </div>
       </div>
 
       ${SKILLS_GROUPS.map((group) => `
