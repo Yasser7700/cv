@@ -510,6 +510,7 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+  flex-shrink: 0;
 }
 
 .modal-title-group {
@@ -571,12 +572,14 @@ body {
 /* Quick Switcher Pills */
 .section-switcher {
   display: flex;
-  gap: 0.5rem;
-  padding: 0.85rem 1.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.85rem 1.25rem;
   background: #ffffff;
   border-bottom: 1px solid var(--border-soft);
-  overflow-x: auto;
-  scrollbar-width: thin;
+  flex-shrink: 0;
 }
 
 .switcher-pill {
@@ -585,12 +588,14 @@ body {
   background: var(--cream-bg);
   color: var(--text-dark);
   font-family: inherit;
-  font-size: 0.88rem;
+  font-size: 0.84rem;
   font-weight: 700;
-  padding: 0.42rem 0.9rem;
+  line-height: 1.4;
+  padding: 0.36rem 0.85rem;
   border-radius: 999px;
   cursor: pointer;
   white-space: nowrap;
+  flex-shrink: 0;
   transition: all 0.2s ease;
 }
 
@@ -608,6 +613,7 @@ body {
   padding: 1.5rem;
   overflow-y: auto;
   flex: 1;
+  min-height: 0;
 }
 
 /* ==================== INNER SECTION COMPONENTS ==================== */
