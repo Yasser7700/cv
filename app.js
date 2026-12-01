@@ -1,9 +1,9 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY_REFLECTIONS = 'shahad_portfolio_reflections_v1';
-  const STORAGE_KEY_SELF_EVAL = 'shahad_portfolio_self_eval_v1';
-  const STORAGE_KEY_PEER_EVAL = 'shahad_portfolio_peer_eval_v1';
+  const STORAGE_KEY_REFLECTIONS = 'shahad_portfolio_reflections_v2';
+  const STORAGE_KEY_SELF_EVAL = 'shahad_portfolio_self_eval_v2';
+  const STORAGE_KEY_PEER_EVAL = 'shahad_portfolio_peer_eval_v2';
 
   const STUDENT_INFO = {
     name: 'شهد راشد الحارثي',
@@ -549,15 +549,28 @@
     });
 
     function drawList() {
-      listEl.innerHTML = reflections.map((r) => `
+      listEl.innerHTML = reflections.map((r, idx) => `
         <article class="content-card" style="margin-top: 1rem;">
           <div class="item-top" style="margin-bottom: 0.4rem;">
             <h4 class="item-title">${escapeHtml(r.title)}</h4>
-            <span class="badge">${escapeHtml(r.date)}</span>
+            <div class="card-actions">
+              <span class="badge">${escapeHtml(r.date)}</span>
+              <button type="button" class="delete-btn" data-del-ref="${idx}">حذف</button>
+            </div>
           </div>
           <p class="item-desc">${escapeHtml(r.body)}</p>
         </article>
       `).join('');
+
+      listEl.querySelectorAll('[data-del-ref]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-del-ref'));
+          reflections = reflections.filter((_, i) => i !== idx);
+          saveStorage(STORAGE_KEY_REFLECTIONS, reflections);
+          drawList();
+          showToast('تم حذف التأمل');
+        });
+      });
     }
     drawList();
   }
@@ -749,11 +762,14 @@
     }
 
     function drawPeerList(items) {
-      listEl.innerHTML = items.map((item) => `
+      listEl.innerHTML = items.map((item, idx) => `
         <article class="content-card" style="margin-top:1rem;">
           <div class="item-top">
             <h4 class="item-title">${escapeHtml(item.code)}</h4>
-            <span class="badge">التقدير: ${escapeHtml(item.score)}</span>
+            <div class="card-actions">
+              <span class="badge">التقدير: ${escapeHtml(item.score)}</span>
+              <button type="button" class="delete-btn" data-del-peer="${idx}">حذف</button>
+            </div>
           </div>
           <div class="qa-block">
             <div class="qa-q">جانب القوة:</div>
@@ -765,6 +781,17 @@
           </div>
         </article>
       `).join('');
+
+      listEl.querySelectorAll('[data-del-peer]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-del-peer'));
+          const current = loadStorage(STORAGE_KEY_PEER_EVAL, savedList);
+          const updated = current.filter((_, i) => i !== idx);
+          saveStorage(STORAGE_KEY_PEER_EVAL, updated);
+          drawPeerList(updated);
+          showToast('تم حذف التقييم');
+        });
+      });
     }
 
     drawPeerList(savedList);

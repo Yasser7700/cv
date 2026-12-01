@@ -451,6 +451,31 @@ body {
   color: var(--navy);
 }
 
+.card-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.delete-btn {
+  appearance: none;
+  border: 1px solid rgba(185, 74, 72, 0.28);
+  background: #fdf6f6;
+  color: #9e2f2d;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.delete-btn:hover {
+  background: #9e2f2d;
+  color: #fff;
+}
+
 /* ==================== FOOTER ==================== */
 .site-footer {
   margin-top: 1.25rem;
