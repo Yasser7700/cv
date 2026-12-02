@@ -109,7 +109,9 @@
       importance: 'تطوير مهاراتي في بناء الاختبارات التحصيلية وفق معايير علمية، وتوظيف الأدوات الرقمية في قياس نواتج التعلم.',
       theoryLink: 'تصنيف بلوم للأهداف التعليمية، وجدول المواصفات، وخصائص التقويم الفعال.',
       evidence: 'كانت هذه تجربتي الأولى في إعداد اختبار إلكتروني باستخدام Microsoft Forms، حيث أسهمت في إنشاء الاختبار وإدخال الأسئلة وتحديد الدرجات وتنفيذ الاختبار التجريبي، مما ساعدني على اكتساب مهارات جديدة وفهم مراحل بناء الاختبارات التحصيلية بصورة تطبيقية.',
-      evidencesList: ['الاختبار الإلكتروني (Microsoft Forms)', 'جدول المواصفات', 'نماذج التحكيم', 'الاختبار التجريبي']
+      evidencesList: ['الاختبار الإلكتروني (Microsoft Forms)', 'جدول المواصفات', 'نماذج التحكيم', 'الاختبار التجريبي'],
+      pdf: 'courses/dd.pdf',
+      pdfLabel: 'عرض ملف الاختبار التحصيلي (PDF)'
     },
     {
       title: 'العمل الثاني: تصميم ملف الإنجاز الإلكتروني',
@@ -618,6 +620,13 @@
           <div class="tags-list" style="margin-top:0.75rem;">
             ${a.evidencesList.map((ev) => `<span class="tag">${escapeHtml(ev)}</span>`).join('')}
           </div>
+          ${a.pdf ? `
+            <div style="margin-top:0.9rem;">
+              <a href="${escapeHtml(a.pdf)}" target="_blank" rel="noopener noreferrer" class="pdf-link-btn">
+                ${escapeHtml(a.pdfLabel || 'عرض الملف (PDF)')}
+              </a>
+            </div>
+          ` : ''}
         </article>
       `).join('');
     }
