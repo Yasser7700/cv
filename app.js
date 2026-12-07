@@ -2,8 +2,8 @@
   'use strict';
 
   const STORAGE_KEY_REFLECTIONS = 'shahad_portfolio_reflections_v3';
-  const STORAGE_KEY_SELF_EVAL = 'shahad_portfolio_self_eval_v3';
-  const STORAGE_KEY_PEER_EVAL = 'shahad_portfolio_peer_eval_v3';
+  const STORAGE_KEY_SELF_EVAL = 'shahad_portfolio_self_eval_v4';
+  const STORAGE_KEY_PEER_EVAL = 'shahad_portfolio_peer_eval_v4';
 
   const STUDENT_INFO = {
     name: 'شهد راشد الحارثي',
@@ -77,13 +77,13 @@
     },
     selfEval: {
       title: 'التقييم الذاتي',
-      subtitle: 'استبيان التقييم الذاتي لأداة القياس ومقارنة قبل التعديل وبعده',
+      subtitle: 'نموذج التقييم الذاتي لملف الإنجاز بالكامل بعد تقييم الأقران وتوظيف التغذية الراجعة',
       icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1"/><path d="m9 13 2 2 4-4"/></svg>`,
       render: renderSelfEval
     },
     peerEval: {
       title: 'تقييم الأقران',
-      subtitle: 'استبيان تقويم الأقران للزميلات — يرتبط مباشرة بقسم التغذية الراجعة',
+      subtitle: 'نموذج تقييم الأقران لملف الإنجاز — متاح للزميلات للتعبئة والتقييم المباشر',
       icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3"/><path d="M7.5 19a4.5 4.5 0 0 1 9 0"/><circle cx="5.5" cy="10" r="2.2"/><path d="M2.5 19a3.5 3.5 0 0 1 4.5-3.3"/><circle cx="18.5" cy="10" r="2.2"/><path d="M21.5 19a3.5 3.5 0 0 0-4.5-3.3"/></svg>`,
       render: renderPeerEval
     },
@@ -337,19 +337,26 @@
     }
   ];
 
+  const RUBRIC_LEVELS = [
+    { val: 3, label: 'ممتاز (٣)', text: 'ممتاز (3)' },
+    { val: 2, label: 'جيد (٢)', text: 'جيد (2)' },
+    { val: 1, label: 'يحتاج إلى تحسين (١)', text: 'يحتاج إلى تحسين (1)' }
+  ];
+
   const SELF_EVAL_CRITERIA = [
-    { id: 'se1', label: 'ارتباط فقرات الاختبار التحصيلي مباشرة بنواتج التعلم (CLO3) وجدول المواصفات' },
-    { id: 'se2', label: 'تنوع المستويات المعرفية وفق تصنيف بلوم وعدم الاقتصار على التذكر' },
-    { id: 'se3', label: 'وضوح الصياغة اللغوية للأسئلة وخلوها من الغموض أو التلميح للإجابة' },
-    { id: 'se4', label: 'تكافؤ البدائل في أسئلة الاختيار من متعدد وسلامة توزيع الدرجات في Microsoft Forms' },
-    { id: 'se5', label: 'الاستفادة من نتائج التحكيم والاختبار التجريبي في تعديل الفقرات وتطويرها' }
+    { id: 'se1', label: 'أوضحتُ هدف ملف الإنجاز في مقدمته.' },
+    { id: 'se2', label: 'اخترتُ أعمالًا تُظهر ما تعلمته في المقرر.' },
+    { id: 'se3', label: 'راجعتُ أعمالي للتأكد من دقة المحتوى وسلامة اللغة.' },
+    { id: 'se4', label: 'رتّبت أقسام الملف بحيث يسهل الوصول إلى الأعمال وقراءتها.' },
+    { id: 'se5', label: 'وضّحتُ في تأملاتي كيف تطوّر فهمي للتقييم والتقويم خلال المقرر.' }
   ];
 
   const PEER_EVAL_CRITERIA = [
-    { id: 'pe1', label: 'الموضوعية: استند التقييم إلى معايير واضحة بعيداً عن المجاملة أو التحيز الشخصي' },
-    { id: 'pe2', label: 'الاستناد إلى الأدلة: دعمت الملاحظات بموضع محدد (رقم الفقرة أو ناتج التعلم)' },
-    { id: 'pe3', label: 'الأمانة والسرية: حفظ سرية عمل الزميلة وعدم مشاركة بياناتها الشخصية' },
-    { id: 'pe4', label: 'مهنية التغذية الراجعة: إبراز جوانب القوة ومقترحات التحسين بأسلوب بنّاء دون تجريح' }
+    { id: 'pe1', label: 'أوضحت هدف ملف الإنجاز في مقدمته.' },
+    { id: 'pe2', label: 'اختارت أعمالًا تُظهر ما تعلمته في المقرر.' },
+    { id: 'pe3', label: 'راجعت الأعمال للتأكد من دقة المحتوى وسلامة اللغة.' },
+    { id: 'pe4', label: 'رتّبت أقسام الملف بحيث يسهل الوصول إلى الأعمال وقراءتها.' },
+    { id: 'pe5', label: 'وضّحت في تأملاتها كيف تطوّر فهمها للتقييم والتقويم خلال المقرر.' }
   ];
 
   const DEFAULT_REFLECTIONS = [
@@ -412,7 +419,7 @@
     if (importPayload) {
       try {
         const decoded = JSON.parse(decodeURIComponent(escape(atob(importPayload))));
-        if (decoded && decoded.code && decoded.strength && decoded.improve) {
+        if (decoded && (decoded.evaluatorName || decoded.code) && decoded.strength && decoded.improve) {
           const existing = loadStorage(STORAGE_KEY_PEER_EVAL, []);
           const merged = [decoded, ...existing];
           saveStorage(STORAGE_KEY_PEER_EVAL, merged);
@@ -805,70 +812,260 @@
     `;
   }
 
+  function getTodayDateInput() {
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, '0');
+    const d = String(now.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+  }
+
+  function formatRubricLevel(val) {
+    const found = RUBRIC_LEVELS.find((lvl) => lvl.val === Number(val));
+    return found ? found.label : '—';
+  }
+
+  function renderEvalFlowBar(activeStep) {
+    const steps = [
+      { key: 'peerEval', num: 'المرحلة 1', title: 'تقييم الأقران لملف الإنجاز', action: 'فتح نموذج تقييم الأقران' },
+      { key: 'feedback', num: 'المرحلة 2', title: 'استقبال التغذية الراجعة وتطوير الملف', action: 'عرض التغذية الراجعة' },
+      { key: 'selfEval', num: 'المرحلة 3', title: 'التقييم الذاتي للملف كامل وأثر التغذية', action: 'فتح التقييم الذاتي' }
+    ];
+
+    return `
+      <div class="content-card">
+        <div class="item-top">
+          <h3 class="item-title">مسار التقييم والتطوير المتكامل لملف الإنجاز</h3>
+          <span class="badge">تقييم الملف كامل</span>
+        </div>
+        <div class="eval-flow-bar">
+          ${steps.map((s) => `
+            <div class="eval-flow-step${s.key === activeStep ? ' is-active' : ''}">
+              <span class="eval-flow-num">${s.num}</span>
+              <span class="eval-flow-title">${s.title}</span>
+              ${s.key === activeStep
+                ? '<span style="font-size:0.78rem; color:var(--gold); font-weight:700;">أنتِ هنا الآن</span>'
+                : `<button type="button" class="eval-flow-link" data-jump-section="${s.key}">${s.action}</button>`}
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  function bindJumpLinks(container) {
+    container.querySelectorAll('[data-jump-section]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        openSection(btn.getAttribute('data-jump-section'));
+      });
+    });
+  }
+
+  function buildRubricTableHtml(criteria, headerColTitle, savedRatings) {
+    return `
+      <div class="rubric-table-wrap">
+        <table class="rubric-table">
+          <thead>
+            <tr>
+              <th>${escapeHtml(headerColTitle)}</th>
+              ${RUBRIC_LEVELS.map((lvl) => `<th>${escapeHtml(lvl.label)}</th>`).join('')}
+            </tr>
+          </thead>
+          <tbody>
+            ${criteria.map((c) => `
+              <tr>
+                <td class="rubric-criterion-cell">${escapeHtml(c.label)}</td>
+                ${RUBRIC_LEVELS.map((lvl) => `
+                  <td class="rubric-option-cell">
+                    <label class="rubric-check-label" aria-label="${escapeHtml(c.label)} - ${escapeHtml(lvl.label)}">
+                      <input type="radio" name="${c.id}" value="${lvl.val}" ${Number(savedRatings?.[c.id]) === lvl.val ? 'checked' : ''} />
+                      <span class="rubric-box" aria-hidden="true">✓</span>
+                    </label>
+                  </td>
+                `).join('')}
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  function renderPeerResultCard(item, idx, allowDelete) {
+    const evaluator = item.evaluatorName || item.code || 'زميلة مقيِّمة';
+    const maxScore = item.maxScore || (PEER_EVAL_CRITERIA.length * 3);
+    const ratings = item.ratings || {};
+    const hasCriteriaRatings = PEER_EVAL_CRITERIA.some((c) => ratings[c.id] !== undefined);
+
+    return `
+      <article class="content-card" style="margin-top:1rem;">
+        <div class="item-top" style="flex-wrap:wrap;">
+          <div>
+            <h4 class="item-title">المقيِّمة: ${escapeHtml(evaluator)}</h4>
+            <p class="item-desc" style="font-size:0.82rem;">
+              ${item.ownerName ? `مالكة الملف: ${escapeHtml(item.ownerName)}` : ''}
+              ${item.signature ? ` &middot; التوقيع: ${escapeHtml(item.signature)}` : ''}
+              ${item.date ? ` &middot; التاريخ: ${escapeHtml(item.date)}` : ''}
+            </p>
+          </div>
+          <div class="card-actions">
+            <span class="badge">الدرجة: ${escapeHtml(item.score || `${item.scoreNum || 0} / ${maxScore}`)}</span>
+            ${allowDelete ? `<button type="button" class="delete-btn" data-del-peer="${idx}">حذف</button>` : ''}
+          </div>
+        </div>
+
+        ${hasCriteriaRatings ? `
+          <table class="saved-rubric-mini">
+            <thead>
+              <tr>
+                <th>المعيار</th>
+                <th>التقدير</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${PEER_EVAL_CRITERIA.map((c) => `
+                <tr>
+                  <td>${escapeHtml(c.label)}</td>
+                  <td>${escapeHtml(formatRubricLevel(ratings[c.id]))}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        ` : ''}
+
+        <div class="qa-block">
+          <div class="qa-q">أبرز نقطة قوة في ملف زميلتي، وما العمل الذي يُظهرها؟</div>
+          <div class="qa-a">${escapeHtml(item.strength || '')}</div>
+        </div>
+        <div class="qa-block">
+          <div class="qa-q">ما الجانب الذي تحتاج إلى تحسينه؟</div>
+          <div class="qa-a">${escapeHtml(item.improve || '')}</div>
+        </div>
+        ${item.nextStep ? `
+          <div class="qa-block">
+            <div class="qa-q">ما الخطوة التي تقترحينها للتحسين؟</div>
+            <div class="qa-a">${escapeHtml(item.nextStep)}</div>
+          </div>
+        ` : ''}
+      </article>
+    `;
+  }
+
   function renderSelfEval(container) {
+    const peerItems = loadStorage(STORAGE_KEY_PEER_EVAL, []);
     const saved = loadStorage(STORAGE_KEY_SELF_EVAL, {
-      ratings: { se1: 2, se2: 2, se3: 1, se4: 2, se5: 2 },
-      notes: 'في تجربتي الأولى لبناء الاختبار التحصيلي عبر Microsoft Forms، حققت مواءمة عالية مع جدول المواصفات، واكتشفت عبر المراجعة الذاتية والاختبار التجريبي حاجة الفقرتين (3 و6) إلى إعادة صياغة.'
+      studentName: STUDENT_INFO.name,
+      date: getTodayDateInput(),
+      ratings: {},
+      strength: '',
+      needImprove: '',
+      actionStep: '',
+      feedbackImpact: ''
     });
 
     container.innerHTML = `
+      ${renderEvalFlowBar('selfEval')}
+
       <div class="content-card">
-        <div class="item-top">
-          <h3 class="item-title">استبيان التقييم الذاتي لأداة القياس (الاختبار الإلكتروني)</h3>
-          <span class="badge">تقييم تفاعلي</span>
+        <div class="item-top" style="flex-wrap:wrap;">
+          <h3 class="item-title">التغذية الراجعة المستلَمة من الأقران قبل التقييم الذاتي</h3>
+          <span class="badge">${peerItems.length ? `${peerItems.length} تقييم مستلَم` : 'بانتظار تقييم الأقران'}</span>
         </div>
-        <p class="item-desc" style="margin:0.5rem 0 0.9rem;">
-          قيّمي أداة القياس المصممة وفق المعايير التالية (متقن = 2، متحقق = 1، يحتاج إلى تطوير = 0):
-        </p>
-        <form id="selfEvalForm">
-          ${SELF_EVAL_CRITERIA.map((c) => `
-            <div class="survey-row">
-              <div class="survey-criterion">${escapeHtml(c.label)}</div>
-              <div class="rating-options">
-                ${[
-                  { val: 2, text: 'متقن (2)' },
-                  { val: 1, text: 'متحقق (1)' },
-                  { val: 0, text: 'يحتاج إلى تطوير (0)' }
-                ].map((opt) => `
-                  <label class="rating-pill">
-                    <input type="radio" name="${c.id}" value="${opt.val}" ${saved.ratings[c.id] === opt.val ? 'checked' : ''} />
-                    <span>${opt.text}</span>
-                  </label>
-                `).join('')}
+        ${peerItems.length ? `
+          <p class="item-desc" style="margin:0.45rem 0 0.65rem;">
+            استعرضي ملاحظات زميلاتك أدناه وتأكدي من تعديل ملف الإنجاز بناءً عليها قبل إتمام تقييمك الذاتي الشامل:
+          </p>
+          ${peerItems.map((p) => `
+            <div class="qa-block">
+              <div class="qa-q">${escapeHtml(p.evaluatorName || p.code || 'زميلة')} (${escapeHtml(p.score || '')})</div>
+              <div class="qa-a">
+                <strong>نقطة القوة:</strong> ${escapeHtml(p.strength || '')}<br/>
+                <strong>الجانب الذي يحتاج إلى تحسين:</strong> ${escapeHtml(p.improve || '')}
+                ${p.nextStep ? `<br/><strong>الخطوة المقترحة:</strong> ${escapeHtml(p.nextStep)}` : ''}
               </div>
             </div>
           `).join('')}
-          <textarea class="textarea-field" id="selfEvalNotes" placeholder="ملاحظات التقييم الذاتي والأدلة...">${escapeHtml(saved.notes)}</textarea>
+        ` : `
+          <p class="item-desc" style="margin-top:0.45rem;">
+            التقييم الذاتي الشامل يأتي بعد تقييم الأقران وتعديل الملف بناءً على تغذيتهن الراجعة. يمكنكِ مشاركة نموذج <strong>تقييم الأقران</strong> مع زميلتك أولاً ثم العودة لتقييم ملفك بالكامل وتوثيق أثر التغذية الراجعة.
+          </p>
+        `}
+      </div>
+
+      <div class="content-card">
+        <div class="form-sheet-banner">
+          <h3>نموذج التقييم الذاتي لملف الإنجاز</h3>
+          <p>مقرر تقييم وتقويم التعلّم</p>
+        </div>
+
+        <form id="selfEvalForm">
+          <div class="form-meta-grid">
+            <div class="form-meta-cell">
+              <label for="selfStudentName">اسم الطالبة:</label>
+              <input type="text" class="input-field" id="selfStudentName" value="${escapeHtml(saved.studentName || STUDENT_INFO.name)}" required />
+            </div>
+            <div class="form-meta-cell">
+              <label for="selfDate">التاريخ:</label>
+              <input type="date" class="input-field" id="selfDate" value="${escapeHtml(saved.date || getTodayDateInput())}" required />
+            </div>
+          </div>
+
+          <p class="rubric-instruction">أضع علامة (✓) أمام المستوى الذي يصف أدائي في كل معيار.</p>
+          ${buildRubricTableHtml(SELF_EVAL_CRITERIA, 'معيار التقييم الذاتي', saved.ratings)}
+
+          <div class="open-question-box">
+            <label class="open-question-head" for="selfStrength">أبرز نقطة قوة في ملفي، وما العمل الذي يُظهرها؟</label>
+            <textarea class="textarea-field" id="selfStrength" placeholder="اذكري أبرز نقطة قوة في ملف الإنجاز كامل مع ذكر العمل أو الشاهد الدال عليها..." required>${escapeHtml(saved.strength || '')}</textarea>
+          </div>
+
+          <div class="open-question-box">
+            <label class="open-question-head" for="selfNeedImprove">ما الجانب الذي أحتاج إلى تحسينه؟</label>
+            <textarea class="textarea-field" id="selfNeedImprove" placeholder="حددي الجانب الذي يحتاج إلى تطوير في ملف الإنجاز بناءً على مراجعتك وتغذية الأقران..." required>${escapeHtml(saved.needImprove || '')}</textarea>
+          </div>
+
+          <div class="open-question-box">
+            <label class="open-question-head" for="selfActionStep">ما الخطوة التي سأتخذها لتحسينه؟</label>
+            <textarea class="textarea-field" id="selfActionStep" placeholder="اكتبي الخطوة العملية المحددة التي ستتخذينها أو نفّذتِها للتحسين..." required>${escapeHtml(saved.actionStep || '')}</textarea>
+          </div>
+
+          <div class="open-question-box">
+            <label class="open-question-head" for="selfFeedbackImpact">كيف استفدتُ من تقييم الأقران والتغذية الراجعة في تعديل وتطوير ملف الإنجاز بالكامل؟</label>
+            <textarea class="textarea-field" id="selfFeedbackImpact" placeholder="وضّحي التعديلات التي أجريتِها على أقسام الملف (المقدمة، الأعمال والشواهد، التأملات، التنظيم واللغة) بعد تغذية الأقران..." required>${escapeHtml(saved.feedbackImpact || '')}</textarea>
+          </div>
+
           <div class="score-summary">
-            <span id="selfScoreText">الدرجة المحققة: 9 من 10</span>
-            <button type="submit" class="primary-btn">حفظ التقييم الذاتي</button>
+            <span id="selfScoreText">الدرجة المحققة: 0 من 15</span>
+            <div class="card-actions">
+              <button type="button" class="secondary-btn" id="resetSelfEvalBtn">مسح النموذج</button>
+              <button type="submit" class="primary-btn">حفظ التقييم الذاتي</button>
+            </div>
           </div>
         </form>
       </div>
 
       <div class="content-card">
         <div class="item-top">
-          <h3 class="item-title">تطوير الأداة: مقارنة قبل التعديل وبعده</h3>
-          <span class="badge">الاختبار التحصيلي (Microsoft Forms)</span>
+          <h3 class="item-title">دورة تطوير ملف الإنجاز بالكامل بناءً على التغذية الراجعة</h3>
+          <span class="badge">ملف الإنجاز الشامل</span>
         </div>
         <div class="compare-grid">
           <div class="compare-box compare-before">
-            <span class="compare-label">نسخة قبل التعديل (الفقرة 3 و6)</span>
+            <span class="compare-label">قبل تقييم الأقران والتغذية الراجعة</span>
             <p class="item-desc">
-              <strong>الفقرة (3):</strong> سؤال تذكّر مباشر لا يرتبط بمستوى التطبيق في جدول المواصفات.<br/>
-              <strong>الفقرة (6):</strong> تفاوت طول البدائل مما يلمّح للإجابة الصحيحة.
+              التركيز على تجميع الشواهد والمحاضرات دون مراجعة شاملة لترابط المقدمة والأعمال والتأملات من منظور قارئة خارجية، وتقييم أداة الاختبار وحدها دون شمولية الملف.
             </p>
           </div>
           <div class="compare-box compare-after">
-            <span class="compare-label">نسخة بعد التعديل</span>
+            <span class="compare-label">بعد التعديل والتقييم الذاتي الشامل</span>
             <p class="item-desc">
-              <strong>الفقرة (3):</strong> إعادة الصياغة لموقف تطبيقي يقيس التحليل وفق تصنيف بلوم وCLO3.<br/>
-              <strong>الفقرة (6):</strong> توحيد طول البدائل وصياغتها بدقة بعد الاختبار التجريبي.
+              توحيد معايير جودة الملف كاملًا (وضوح الهدف في المقدمة، شمولية الأعمال وربط ملف الاختبار، سلامة المحتوى واللغة، سهولة التصفح، وعمق التأملات) وتوثيق أثر التغذية الراجعة مباشرة.
             </p>
           </div>
         </div>
       </div>
     `;
+
+    bindJumpLinks(container);
 
     const form = container.querySelector('#selfEvalForm');
     const scoreText = container.querySelector('#selfScoreText');
@@ -879,22 +1076,50 @@
         const checked = form.querySelector(`input[name="${c.id}"]:checked`);
         if (checked) total += Number(checked.value);
       });
-      scoreText.textContent = `الدرجة المحققة: ${total} من ${SELF_EVAL_CRITERIA.length * 2}`;
+      scoreText.textContent = `الدرجة المحققة: ${total} من ${SELF_EVAL_CRITERIA.length * 3}`;
       return total;
     }
 
     updateScore();
     form.addEventListener('change', updateScore);
+
+    container.querySelector('#resetSelfEvalBtn').addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_KEY_SELF_EVAL);
+      renderSelfEval(container);
+      showToast('تمت إعادة تعيين نموذج التقييم الذاتي');
+    });
+
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const ratings = {};
+      let missing = false;
       SELF_EVAL_CRITERIA.forEach((c) => {
         const checked = form.querySelector(`input[name="${c.id}"]:checked`);
-        ratings[c.id] = checked ? Number(checked.value) : 0;
+        if (!checked) {
+          missing = true;
+        } else {
+          ratings[c.id] = Number(checked.value);
+        }
       });
-      const notes = container.querySelector('#selfEvalNotes').value.trim();
-      saveStorage(STORAGE_KEY_SELF_EVAL, { ratings, notes });
-      showToast('تم حفظ استبيان التقييم الذاتي بنجاح');
+
+      if (missing) {
+        showToast('يرجى وضع علامة (✓) أمام جميع المعايير الخمسة');
+        return;
+      }
+
+      const payload = {
+        studentName: container.querySelector('#selfStudentName').value.trim(),
+        date: container.querySelector('#selfDate').value,
+        ratings,
+        strength: container.querySelector('#selfStrength').value.trim(),
+        needImprove: container.querySelector('#selfNeedImprove').value.trim(),
+        actionStep: container.querySelector('#selfActionStep').value.trim(),
+        feedbackImpact: container.querySelector('#selfFeedbackImpact').value.trim(),
+        savedAt: new Date().toISOString()
+      };
+
+      saveStorage(STORAGE_KEY_SELF_EVAL, payload);
+      showToast('تم حفظ نموذج التقييم الذاتي لملف الإنجاز بنجاح');
     });
   }
 
@@ -903,43 +1128,63 @@
     const savedList = loadStorage(STORAGE_KEY_PEER_EVAL, []);
 
     container.innerHTML = `
+      ${renderEvalFlowBar('peerEval')}
+
       <div class="share-box">
         <div class="share-box-text">
-          <strong>مشاركة استبيان تقييم الأقران مع الزميلات</strong>
-          انسخي هذا الرابط وأرسليه لزميلاتك ليفتح لهن الاستبيان مباشرة، وتظهر نتائجهن في قسم «التغذية الراجعة».
+          <strong>مشاركة نموذج تقييم الأقران مع الزميلات</strong>
+          انسخي هذا الرابط وأرسليه لزميلاتك لتدخل الزميلة وتعبّئ نفس الجدول المعتمد مباشرة، وتظهر نتيجتها في قسم «التغذية الراجعة».
         </div>
-        <button type="button" class="secondary-btn" id="copyPeerLinkBtn">نسخ رابط الاستبيان</button>
+        <button type="button" class="secondary-btn" id="copyPeerLinkBtn">نسخ رابط النموذج</button>
       </div>
 
       <div class="content-card">
-        <div class="item-top">
-          <h3 class="item-title">استبيان تقويم الأقران (الموضوعية والأمانة والسرية)</h3>
-          <span class="badge">تقييم تفاعلي</span>
+        <div class="form-sheet-banner">
+          <h3>نموذج تقييم الأقران لملف الإنجاز</h3>
+          <p>مقرر تقييم وتقويم التعلّم</p>
         </div>
-        <form id="peerEvalForm" style="margin-top:0.75rem;">
-          <input type="text" class="input-field" id="peerCode" placeholder="رمز المقيِّمة أو العمل (بدون أسماء حفاظاً على السرية، مثال: زميلة 1)" required style="margin-bottom:0.75rem;" />
-          ${PEER_EVAL_CRITERIA.map((c) => `
-            <div class="survey-row">
-              <div class="survey-criterion">${escapeHtml(c.label)}</div>
-              <div class="rating-options">
-                ${[
-                  { val: 2, text: 'متقن (2)' },
-                  { val: 1, text: 'متحقق (1)' },
-                  { val: 0, text: 'يحتاج إلى تطوير (0)' }
-                ].map((opt, idx) => `
-                  <label class="rating-pill">
-                    <input type="radio" name="${c.id}" value="${opt.val}" ${idx === 0 ? 'checked' : ''} />
-                    <span>${opt.text}</span>
-                  </label>
-                `).join('')}
-              </div>
+
+        <form id="peerEvalForm">
+          <div class="form-meta-grid">
+            <div class="form-meta-cell">
+              <label for="peerEvaluator">اسم المقيِّمة:</label>
+              <input type="text" class="input-field" id="peerEvaluator" placeholder="اكتبي اسمك..." required />
             </div>
-          `).join('')}
-          <input type="text" class="input-field" id="peerStrength" placeholder="نقطة قوة مستندة إلى رقم الفقرة أو ناتج التعلم" required style="margin-bottom:0.65rem;" />
-          <textarea class="textarea-field" id="peerImprove" placeholder="مقترح تطويري بنّاء ومحدد برقم الفقرة..." required></textarea>
+            <div class="form-meta-cell">
+              <label for="peerSignature">التوقيع:</label>
+              <input type="text" class="input-field" id="peerSignature" placeholder="التوقيع (الاسم أو الرمز)" />
+            </div>
+            <div class="form-meta-cell">
+              <label for="peerOwner">اسم مالكة ملف الإنجاز:</label>
+              <input type="text" class="input-field" id="peerOwner" value="${escapeHtml(STUDENT_INFO.name)}" required />
+            </div>
+            <div class="form-meta-cell">
+              <label for="peerDate">التاريخ:</label>
+              <input type="date" class="input-field" id="peerDate" value="${getTodayDateInput()}" required />
+            </div>
+          </div>
+
+          <p class="rubric-instruction">أضع علامة (✓) أمام المستوى الذي يصف أداء ملف الإنجاز في كل معيار.</p>
+          ${buildRubricTableHtml(PEER_EVAL_CRITERIA, 'معيار التقييم', {})}
+
+          <div class="open-question-box">
+            <label class="open-question-head" for="peerStrength">أبرز نقطة قوة في ملف زميلتي، وما العمل الذي يُظهرها؟</label>
+            <textarea class="textarea-field" id="peerStrength" placeholder="اذكري أبرز نقطة قوة في الملف والعمل الذي يوضحها..." required></textarea>
+          </div>
+
+          <div class="open-question-box">
+            <label class="open-question-head" for="peerImprove">ما الجانب الذي تحتاج إلى تحسينه؟</label>
+            <textarea class="textarea-field" id="peerImprove" placeholder="اذكري الجانب الذي ترين أنه بحاجة إلى تحسين..." required></textarea>
+          </div>
+
+          <div class="open-question-box">
+            <label class="open-question-head" for="peerNextStep">ما الخطوة التي تقترحينها للتحسين؟</label>
+            <textarea class="textarea-field" id="peerNextStep" placeholder="اقترحي خطوة عملية واضحة للتحسين..." required></textarea>
+          </div>
+
           <div class="score-summary">
-            <span id="peerScoreText">درجة تقويم الأقران: 8 من 8</span>
-            <button type="submit" class="primary-btn">إرسال وحفظ في التغذية الراجعة</button>
+            <span id="peerScoreText">درجة تقييم الأقران: 0 من 15</span>
+            <button type="submit" class="primary-btn">إرسال التقييم وحفظه في التغذية الراجعة</button>
           </div>
         </form>
         <div id="latestShareResult" style="margin-top:0.85rem;"></div>
@@ -947,8 +1192,10 @@
       <div id="peerList"></div>
     `;
 
+    bindJumpLinks(container);
+
     container.querySelector('#copyPeerLinkBtn').addEventListener('click', () => {
-      copyText(shareUrl, 'تم نسخ رابط استبيان تقييم الأقران');
+      copyText(shareUrl, 'تم نسخ رابط نموذج تقييم الأقران');
     });
 
     const form = container.querySelector('#peerEvalForm');
@@ -962,7 +1209,7 @@
         const checked = form.querySelector(`input[name="${c.id}"]:checked`);
         if (checked) total += Number(checked.value);
       });
-      scoreText.textContent = `درجة تقويم الأقران: ${total} من ${PEER_EVAL_CRITERIA.length * 2}`;
+      scoreText.textContent = `درجة تقييم الأقران: ${total} من ${PEER_EVAL_CRITERIA.length * 3}`;
       return total;
     }
 
@@ -970,31 +1217,13 @@
       if (!items.length) {
         listEl.innerHTML = `
           <div class="content-card" style="margin-top:1rem; text-align:center;">
-            <p class="item-desc">لا توجد تقييمات مضافة بعد. عند إرسال الاستبيان سيظهر هنا وفي قسم <strong>التغذية الراجعة</strong> تلقائياً.</p>
+            <p class="item-desc">لا توجد تقييمات أقران مضافة بعد. عند إرسال النموذج أعلاه سيظهر هنا وفي قسم <strong>التغذية الراجعة</strong> تلقائياً.</p>
           </div>
         `;
         return;
       }
 
-      listEl.innerHTML = items.map((item, idx) => `
-        <article class="content-card" style="margin-top:1rem;">
-          <div class="item-top">
-            <h4 class="item-title">${escapeHtml(item.code)}</h4>
-            <div class="card-actions">
-              <span class="badge">التقدير: ${escapeHtml(item.score)}</span>
-              <button type="button" class="delete-btn" data-del-peer="${idx}">حذف</button>
-            </div>
-          </div>
-          <div class="qa-block">
-            <div class="qa-q">جانب القوة:</div>
-            <div class="qa-a">${escapeHtml(item.strength)}</div>
-          </div>
-          <div class="qa-block">
-            <div class="qa-q">مقترح التحسين المهني:</div>
-            <div class="qa-a">${escapeHtml(item.improve)}</div>
-          </div>
-        </article>
-      `).join('');
+      listEl.innerHTML = items.map((item, idx) => renderPeerResultCard(item, idx, true)).join('');
 
       listEl.querySelectorAll('[data-del-peer]').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -1012,25 +1241,54 @@
     form.addEventListener('change', calcScore);
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      const code = container.querySelector('#peerCode').value.trim();
+      const evaluatorName = container.querySelector('#peerEvaluator').value.trim();
+      const signature = container.querySelector('#peerSignature').value.trim();
+      const ownerName = container.querySelector('#peerOwner').value.trim();
+      const date = container.querySelector('#peerDate').value;
       const strength = container.querySelector('#peerStrength').value.trim();
       const improve = container.querySelector('#peerImprove').value.trim();
-      if (!code || !strength || !improve) return;
+      const nextStep = container.querySelector('#peerNextStep').value.trim();
+
+      const ratings = {};
+      let missing = false;
+      PEER_EVAL_CRITERIA.forEach((c) => {
+        const checked = form.querySelector(`input[name="${c.id}"]:checked`);
+        if (!checked) {
+          missing = true;
+        } else {
+          ratings[c.id] = Number(checked.value);
+        }
+      });
+
+      if (missing) {
+        showToast('يرجى وضع علامة (✓) أمام جميع المعايير الخمسة');
+        return;
+      }
+
+      if (!evaluatorName || !ownerName || !strength || !improve || !nextStep) return;
 
       const total = calcScore();
+      const maxScore = PEER_EVAL_CRITERIA.length * 3;
       const entry = {
-        code,
+        evaluatorName,
+        code: evaluatorName,
+        signature,
+        ownerName,
+        date,
+        ratings,
         scoreNum: total,
-        maxScore: PEER_EVAL_CRITERIA.length * 2,
-        score: `${total} / ${PEER_EVAL_CRITERIA.length * 2}`,
+        maxScore,
+        score: `${total} / ${maxScore}`,
         strength,
         improve,
-        date: new Intl.DateTimeFormat('ar-SA', { day: 'numeric', month: 'short' }).format(new Date())
+        nextStep
       };
 
       const updated = [entry, ...loadStorage(STORAGE_KEY_PEER_EVAL, [])];
       saveStorage(STORAGE_KEY_PEER_EVAL, updated);
       form.reset();
+      container.querySelector('#peerOwner').value = STUDENT_INFO.name;
+      container.querySelector('#peerDate').value = getTodayDateInput();
       calcScore();
       drawPeerList(updated);
 
@@ -1049,7 +1307,7 @@
         copyText(importUrl, 'تم نسخ رابط النتيجة لإرساله لشهد');
       });
 
-      showToast('تم حفظ التقييم وإظهاره في التغذية الراجعة');
+      showToast('تم حفظ تقييم الأقران وإظهاره في التغذية الراجعة');
     });
   }
 
@@ -1061,10 +1319,12 @@
       : '—';
 
     container.innerHTML = `
+      ${renderEvalFlowBar('feedback')}
+
       <div class="content-card">
-        <div class="item-top">
+        <div class="item-top" style="flex-wrap:wrap;">
           <h3 class="item-title">نتائج تقييم الأقران المستلَمة في التغذية الراجعة</h3>
-          <span class="badge">مرتبط مباشرة باستبيان تقييم الأقران</span>
+          <span class="badge">مرتبط مباشرة بنموذج تقييم الأقران</span>
         </div>
         <div class="stats-row">
           <div class="stat-box">
@@ -1073,7 +1333,7 @@
           </div>
           <div class="stat-box">
             <span class="stat-value">${avg}</span>
-            <span class="stat-label">متوسط التقدير (من 8)</span>
+            <span class="stat-label">متوسط التقدير (من 15)</span>
           </div>
           <div class="stat-box">
             <span class="stat-value">${count ? 'محدّث' : 'بانتظار الردود'}</span>
@@ -1083,24 +1343,9 @@
       </div>
 
       <div id="feedbackPeerResults">
-        ${count ? peerItems.map((item) => `
-          <article class="content-card" style="margin-top:1rem;">
-            <div class="item-top">
-              <h4 class="item-title">${escapeHtml(item.code)}</h4>
-              <span class="badge">التقدير: ${escapeHtml(item.score)}</span>
-            </div>
-            <div class="qa-block">
-              <div class="qa-q">نقطة القوة المرصودة:</div>
-              <div class="qa-a">${escapeHtml(item.strength)}</div>
-            </div>
-            <div class="qa-block">
-              <div class="qa-q">مقترح التطوير البنّاء:</div>
-              <div class="qa-a">${escapeHtml(item.improve)}</div>
-            </div>
-          </article>
-        `).join('') : `
+        ${count ? peerItems.map((item, idx) => renderPeerResultCard(item, idx, false)).join('') : `
           <div class="content-card" style="margin-top:1rem;">
-            <p class="item-desc">ستظهر هنا جميع ردود الزميلات بمجرد تعبئة استبيان <strong>تقييم الأقران</strong> أو استيراد روابط النتائج منهن.</p>
+            <p class="item-desc">ستظهر هنا جميع ردود الزميلات بمجرد تعبئة نموذج <strong>تقييم الأقران</strong> أو استيراد روابط النتائج منهن.</p>
           </div>
         `}
       </div>
@@ -1113,22 +1358,27 @@
         <div class="compare-grid">
           <div class="compare-box compare-before">
             <span class="compare-label">تقويم غير مهني (مرفوض)</span>
-            <p class="item-desc">"الاختبار ضعيف، والأسئلة غير جيدة وتحتاج لتغيير كامل."</p>
+            <p class="item-desc">"الملف غير منظم أو غير واضح ويحتاج إلى إعادة بالكامل."</p>
           </div>
           <div class="compare-box compare-after">
             <span class="compare-label">تقويم مهني بنّاء (مُطبَّق)</span>
-            <p class="item-desc">"تحتاج الفقرتان (3، 6) في الاختبار الإلكتروني إلى إعادة صياغة لعدم ارتباطهما المباشر بمستوى التطبيق في جدول المواصفات، ويُقترح توحيد طول البدائل في الفقرة (6)."</p>
+            <p class="item-desc">"وضحتِ هدف الملف في المقدمة ونظّمتِ الأقسام بسلاسة، ويُقترح تعزيز الربط في التأملات بمواقف تطبيقية أعمق وتوضيح ملف الاختبار التحصيلي ضمن الشواهد."</p>
           </div>
         </div>
       </div>
 
       <div class="content-card" style="margin-top:1rem;">
-        <h3 class="item-title" style="margin-bottom:0.55rem;">التعليق التأملي الموجز على توظيف التغذية الراجعة</h3>
-        <p class="item-desc">
-          استفدتُ من ملاحظات التحكيم وتقويم الأقران ونتائج الاختبار التجريبي في Microsoft Forms؛ حيث أعدتُ صياغة الفقرتين (3، 6) وراجعتُ أوزان جدول المواصفات، مما رفع وضوح الأسئلة ومواءمتها لنواتج التعلم، كما انعكس ذلك في متابعة أدائي في الاختبارات الدورية والقصيرة وتحسين استراتيجياتي في التعلم.
+        <div class="item-top" style="flex-wrap:wrap;">
+          <h3 class="item-title">توظيف التغذية الراجعة في تطوير ملف الإنجاز</h3>
+          <button type="button" class="primary-btn" data-jump-section="selfEval">الانتقال إلى التقييم الذاتي</button>
+        </div>
+        <p class="item-desc" style="margin-top:0.6rem;">
+          بعد استعراض ملاحظات الزميلات في تقييم الأقران أعلاه، أراجع أقسام الملف بالكامل (المقدمة، الأعمال والشواهد، التأملات، واللغة والتنظيم) وأُجري التحسينات اللازمة، ثم أنتقل إلى قسم <strong>التقييم الذاتي</strong> لتقييم الملف كاملًا وتوثيق كيف استفدتُ من التغذية الراجعة.
         </p>
       </div>
     `;
+
+    bindJumpLinks(container);
   }
 
   function renderReferences(container) {
